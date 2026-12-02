@@ -6,17 +6,33 @@
   <title>EToH Boosting | etohboosting &amp; etoh boost - EToH Tower Completions</title>
   <meta name="description" content="etohboosting and etoh boost help for EToH tower completions from Easy-Challenging up to Extreme." />
   <meta name="keywords" content="etohboosting, etoh boosting, etoh boost, EToH tower completions, tower completions, EToH help, tower help, EToH tower help, boosting help, Eternal Towers of Hell boosting, Eternal Towers of Hell tower completions, EToH services, tower boost service" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://etohboosting.github.io/site/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EToH Boosting | etohboosting &amp; etoh boost - EToH Tower Completions" />
+  <meta property="og:description" content="etohboosting and etoh boost help for EToH tower completions from Easy-Challenging up to Extreme." />
+  <meta property="og:url" content="https://etohboosting.github.io/site/" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "EToH Boosting",
+      "alternateName": ["etohboosting", "etoh boost", "etoh boosting"],
+      "description": "EToH tower completions and tower help from Easy-Challenging up to Extreme.",
+      "url": "https://etohboosting.github.io/site/"
+    }
+  </script>
   <style>
     :root {
       --bg: #070709;
-      --surface: rgba(13, 13, 18, 0.35);
+      --surface: rgba(13, 13, 18, 0.84);
       --surface-solid: #0d0d12;
-      --surface-hover: rgba(20, 20, 29, 0.52);
-      --border: rgba(255, 255, 255, 0.22);
+      --surface-hover: rgba(20, 20, 29, 0.92);
+      --border: #262636;
       --text: #f9fafb;
-      --muted: #e5e7eb;
+      --muted: #b3b8c4;
       --white: #ffffff;
-      --white-soft: rgba(255, 255, 255, 0.94);
+      --white-soft: rgba(255, 255, 255, 0.88);
       --white-glow: rgba(255, 255, 255, 0.18);
 
       /* EToH Difficulty Colors */
@@ -37,7 +53,7 @@
     }
 
     body {
-      background-color: transparent;
+      background-color: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.6;
@@ -48,13 +64,13 @@
       overflow-x: hidden;
     }
 
-    /* Full-screen crystal-clear background image from repo root */
+    /* Full-screen background image from repo root */
     .bg-layer {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: -1;
+      z-index: -2;
       background-image: url("./etohbg.png");
       background-size: cover;
       background-position: center center;
@@ -63,10 +79,29 @@
       pointer-events: none;
     }
 
+    /* Top bar and slimmer bottom bar framing the image */
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(
+          180deg,
+          #050507 0%,
+          #050507 8%,
+          rgba(7, 7, 9, 0.55) 14%,
+          rgba(7, 7, 9, 0.55) 88%,
+          #050507 93%,
+          #050507 100%
+        );
+      pointer-events: none;
+    }
+
     /* Navigation */
     header {
-      background-color: transparent;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      background-color: rgba(7, 7, 9, 0.84);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 50;
@@ -92,7 +127,6 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
     }
 
     .etoh-rainbow {
@@ -117,13 +151,12 @@
     }
 
     .nav-link {
-      color: var(--white);
+      color: var(--muted);
       text-decoration: none;
       font-size: 0.92rem;
       font-weight: 500;
       padding: 0.45rem 0.9rem;
       border-radius: 6px;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
       transition: all 0.2s ease;
     }
 
@@ -136,7 +169,6 @@
       color: #070709;
       background-color: var(--white);
       font-weight: 600;
-      text-shadow: none;
       box-shadow: 0 0 14px var(--white-glow);
     }
 
@@ -172,7 +204,8 @@
     /* Hero / Home */
     .hero {
       padding: 2.5rem;
-      background: transparent;
+      background: rgba(10, 10, 15, 0.78);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 14px;
       margin-bottom: 2rem;
@@ -185,8 +218,8 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--white);
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       padding: 0.3rem 0.75rem;
       border-radius: 999px;
       margin-bottom: 1.1rem;
@@ -199,7 +232,6 @@
       margin-bottom: 1rem;
       letter-spacing: -0.02em;
       color: var(--white);
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
     }
 
     .hero p {
@@ -207,14 +239,12 @@
       font-size: 1.05rem;
       max-width: 620px;
       margin-bottom: 1.8rem;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
     }
 
     .ai-note {
       margin-top: 1.25rem;
       font-size: 0.82rem;
-      color: var(--white);
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+      color: #9ca3af;
     }
 
     .btn-group {
@@ -253,10 +283,9 @@
     }
 
     .btn-secondary {
-      background-color: transparent;
+      background-color: var(--surface);
       color: var(--white);
-      border-color: rgba(255, 255, 255, 0.45);
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+      border-color: rgba(255, 255, 255, 0.28);
     }
 
     .btn-secondary:hover {
@@ -272,7 +301,8 @@
     }
 
     .feature-card {
-      background-color: transparent;
+      background-color: var(--surface);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 1.4rem;
@@ -280,7 +310,6 @@
       flex-direction: column;
       justify-content: flex-start;
       height: 100%;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
       transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
     }
 
@@ -310,10 +339,10 @@
       gap: 1rem;
       margin-bottom: 1.4rem;
       padding: 1.25rem 1.5rem;
-      background: transparent;
+      background: rgba(10, 10, 15, 0.78);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 12px;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
     }
 
     .section-header h2 {
@@ -328,7 +357,8 @@
     }
 
     .pricing-notes {
-      background-color: transparent;
+      background-color: var(--surface);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 1rem 1.35rem;
@@ -338,7 +368,6 @@
       gap: 0.35rem;
       color: var(--white-soft);
       font-size: 0.94rem;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
     }
 
     .filter-box {
@@ -356,7 +385,7 @@
     }
 
     select {
-      background-color: rgba(13, 13, 18, 0.72);
+      background-color: var(--surface-solid);
       color: var(--white);
       border: 1px solid var(--border);
       padding: 0.62rem 1rem;
@@ -386,7 +415,8 @@
     }
 
     .tower-card {
-      background: transparent;
+      background: linear-gradient(180deg, rgba(16, 16, 24, 0.88) 0%, rgba(11, 11, 16, 0.92) 100%);
+      backdrop-filter: blur(8px);
       border: 1.5px solid var(--border);
       border-radius: 12px;
       padding: 1.35rem;
@@ -395,7 +425,6 @@
       justify-content: space-between;
       gap: 1.15rem;
       height: 100%;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
       transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
 
@@ -413,8 +442,8 @@
     }
     .tower-card[data-diff="easy-challenging"] .diff-tag {
       color: #86efac;
-      background: rgba(74, 222, 128, 0.18);
-      border-color: rgba(74, 222, 128, 0.45);
+      background: rgba(74, 222, 128, 0.14);
+      border-color: rgba(74, 222, 128, 0.4);
     }
     .tower-card[data-diff="easy-challenging"] .tower-title {
       color: var(--easy-challenging);
@@ -431,7 +460,7 @@
     }
     .tower-card[data-diff="intense"] .diff-tag {
       color: #7ab0d1;
-      background: rgba(49, 86, 109, 0.28);
+      background: rgba(49, 86, 109, 0.22);
       border-color: var(--intense-outline);
     }
     .tower-card[data-diff="intense"] .tower-title {
@@ -448,8 +477,8 @@
     }
     .tower-card[data-diff="remorseless"] .diff-tag {
       color: #ff6aa8;
-      background: rgba(255, 30, 122, 0.18);
-      border-color: rgba(255, 30, 122, 0.45);
+      background: rgba(255, 30, 122, 0.15);
+      border-color: rgba(255, 30, 122, 0.42);
     }
     .tower-card[data-diff="remorseless"] .tower-title {
       color: var(--remorseless);
@@ -465,8 +494,8 @@
     }
     .tower-card[data-diff="insane"] .diff-tag {
       color: #7aa7ff;
-      background: rgba(30, 94, 255, 0.2);
-      border-color: rgba(30, 94, 255, 0.48);
+      background: rgba(30, 94, 255, 0.16);
+      border-color: rgba(30, 94, 255, 0.45);
     }
     .tower-card[data-diff="insane"] .tower-title {
       color: #6094ff;
@@ -482,8 +511,8 @@
     }
     .tower-card[data-diff="extreme"] .diff-tag {
       color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.18);
-      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.42);
     }
     .tower-card[data-diff="extreme"] .tower-title {
       color: var(--extreme);
@@ -538,11 +567,11 @@
     }
 
     .info-card {
-      background-color: transparent;
+      background-color: var(--surface);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 1.5rem;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
     }
 
     .info-card h3 {
@@ -568,19 +597,19 @@
     .empty-vouches {
       text-align: center;
       padding: 2.5rem 1.5rem;
-      background-color: transparent;
+      background-color: var(--surface);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 12px;
       color: var(--muted);
       font-size: 1rem;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
     }
 
     .discord-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
-      background-color: rgba(13, 13, 18, 0.65);
+      background-color: rgba(20, 20, 31, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.45);
       padding: 0.55rem 0.95rem;
       border-radius: 7px;
@@ -620,13 +649,13 @@
     }
 
     footer {
-      background-color: transparent;
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      background-color: rgba(7, 7, 9, 0.85);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
       text-align: center;
       padding: 1.5rem;
-      color: var(--white);
+      color: #9ca3af;
       font-size: 0.85rem;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
     }
 
     @media (max-width: 860px) {
@@ -655,6 +684,7 @@
 </head>
 <body>
   <div class="bg-layer" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
 
   <header>
     <div class="nav-container">
