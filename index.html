@@ -658,10 +658,25 @@
       background-color: rgba(7, 7, 9, 0.55);
       backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
-      text-align: center;
       padding: 1.5rem;
       color: #9ca3af;
       font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-copyright {
+      margin-left: auto;
+      color: #6b7280;
+      font-size: 0.82rem;
     }
 
     @media (max-width: 860px) {
@@ -684,6 +699,13 @@
       .home-grid,
       .tower-grid {
         grid-template-columns: minmax(0, 1fr);
+      }
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-copyright {
+        margin-left: 0;
       }
     }
   </style>
@@ -939,10 +961,10 @@
         </div>
 
         <div class="info-card">
-          <h3>4. Why No Discord Server Is Used &amp; Buyer Discretion</h3>
+          <h3>4. Extra Privacy &amp; Why There Is No Discord Server</h3>
           <ul>
-            <li><strong>No Discord server:</strong> A Discord server is NOT used because if ETOH mods catch you inside a server that promotes boosting and they find out that you have been boosting your progress, your account can get banned from ETOH. By handling everything personally (the way im doing it with the dms), there is pretty much no risk.</li>
-            <li><strong>Keep It Private:</strong> For your own protection as the buyer, do not tell anyone that your completions were boosted.</li>
+            <li><strong>1-on-1 DMs Only:</strong> I don't use a public Discord server because shared boosting servers are easy for ETOH staff to track down. Keeping everything in private DMs leaves no public trail tied to your account.</li>
+            <li><strong>Keep It Private:</strong> As long as you don't brag or tell people your tower was boosted, your account stays completely under the radar.</li>
           </ul>
         </div>
 
@@ -957,7 +979,10 @@
   </main>
 
   <footer>
-    ETOH Boosting - DM <strong>rad_slime123</strong> on Discord to order.
+    <div class="footer-inner">
+      <span>ETOH Boosting - DM <strong>rad_slime123</strong> on Discord to order.</span>
+      <span class="footer-copyright">&copy; 2026 ETOH Boosting</span>
+    </div>
   </footer>
 
   <script>
