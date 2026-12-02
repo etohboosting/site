@@ -20,7 +20,7 @@
 
       /* EToH Difficulty Colors */
       --easy-challenging: #4ade80;
-      --intense: #ef4444;
+      --intense: #050507;
       --remorseless: #ff1e7a;
       --insane: #1e5eff;
       --extreme: #38bdf8;
@@ -51,7 +51,7 @@
       position: fixed;
       inset: 0;
       z-index: -2;
-      background-image: url("./Ring_1_glowup.png");
+      background-image: url("https://media.discordapp.net/attachments/1311336411302989824/1577752094524317767/Ring_1_glowup.png?ex=6b11b3a4&is=6b106224&hm=cdadaa5e5ae18dad22da86cb89f66171a486efbefd921cb847878db071ae2c8d&format=webp&quality=lossless");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -120,7 +120,7 @@
     }
 
     .etoh-e { color: var(--easy-challenging); }
-    .etoh-t { color: var(--intense); }
+    .etoh-t { color: #111115; text-shadow: 0 0 6px rgba(255, 255, 255, 0.65); }
     .etoh-o { color: var(--remorseless); }
     .etoh-h { color: var(--extreme); }
 
@@ -223,6 +223,12 @@
       font-size: 1.05rem;
       max-width: 620px;
       margin-bottom: 1.8rem;
+    }
+
+    .ai-note {
+      margin-top: 1.25rem;
+      font-size: 0.82rem;
+      color: #9ca3af;
     }
 
     .btn-group {
@@ -427,21 +433,25 @@
       color: var(--easy-challenging);
     }
 
-    /* Intense */
+    /* Intense: black text/tag with white/silver rim so it stands out on dark bg */
     .tower-card[data-diff="intense"] {
-      border-color: var(--intense);
-      box-shadow: 0 0 16px rgba(239, 68, 68, 0.15);
+      background: linear-gradient(180deg, rgba(14, 14, 18, 0.92) 0%, rgba(7, 7, 9, 0.96) 100%);
+      border-color: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.2), inset 0 0 12px rgba(255, 255, 255, 0.06);
     }
     .tower-card[data-diff="intense"]:hover {
-      box-shadow: 0 5px 22px rgba(239, 68, 68, 0.28);
+      border-color: var(--white);
+      box-shadow: 0 5px 24px rgba(255, 255, 255, 0.34);
     }
     .tower-card[data-diff="intense"] .diff-tag {
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.15);
-      border-color: rgba(239, 68, 68, 0.42);
+      color: var(--intense);
+      background: rgba(255, 255, 255, 0.88);
+      border-color: var(--white);
+      font-weight: 800;
     }
     .tower-card[data-diff="intense"] .tower-title {
       color: var(--intense);
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.72), 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
     /* Remorseless */
@@ -703,6 +713,7 @@
           <a href="#/pricing" class="btn btn-primary">View Tower Prices</a>
           <a href="#/info" class="btn btn-secondary">How It Works &amp; Info</a>
         </div>
+        <div class="ai-note">Page made by ai since im not good at making sites</div>
       </div>
 
       <div class="home-grid">
