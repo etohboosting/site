@@ -18,11 +18,11 @@
   <div class="noise" aria-hidden="true"></div>
   <div class="topline"><span class="live"></span> The next level starts here <span>—</span> built for players</div>
   <header class="wrap header">
-    <a class="brand" href="/" aria-label="RAID home"><span class="brand-mark">R</span> RAID<span style="color:var(--lime)">/</span></a>
+    <a class="brand" href="#/" aria-label="RAID home"><span class="brand-mark">R</span> RAID<span style="color:var(--lime)">/</span></a>
     <nav class="nav" aria-label="Main navigation">
-      <a href="/pricing" data-route="pricing">Pricing</a>
-      <a href="/info" data-route="info">Info</a>
-      <a class="nav-cta" href="/pricing">Choose your plan <span class="arrow">↗</span></a>
+      <a href="#/pricing" data-route="pricing">Pricing</a>
+      <a href="#/info" data-route="info">Info</a>
+      <a class="nav-cta" href="#/pricing">Choose your plan <span class="arrow">↗</span></a>
     </nav>
   </header>
   <main>
@@ -31,7 +31,7 @@
         <div class="eyebrow">Queue up. Lock in. Level up.</div>
         <h1>Play hard.<br><span>Rise higher.</span></h1>
         <p class="lead">Your next win starts with the right team. Discover player-first plans, transparent pricing, and support that’s in your corner from day one.</p>
-        <div class="actions"><a class="button primary" href="/pricing">Explore plans <span class="arrow">↗</span></a><a class="button secondary" href="/info">How it works <span class="arrow">→</span></a></div>
+        <div class="actions"><a class="button primary" href="#/pricing">Explore plans <span class="arrow">↗</span></a><a class="button secondary" href="#/info">How it works <span class="arrow">→</span></a></div>
         <div class="stats"><div class="stat"><strong>01</strong><span>Pick your path</span></div><div class="stat"><strong>24/7</strong><span>Here when you need us</span></div><div class="stat"><strong>GG</strong><span>Good games only</span></div></div>
       </div>
       <div class="section">
@@ -42,7 +42,7 @@
           <article class="card"><div class="card-icon">◉</div><h3>Players first</h3><p>Real support, a respectful community, and a smoother experience at every step.</p></article>
         </div>
       </div>
-      <div class="bottom-cta"><div><h2>Ready to make your move?</h2><p>Pick your plan and get your next session on the calendar.</p></div><a class="button" href="/pricing">See pricing <span class="arrow">↗</span></a></div>
+      <div class="bottom-cta"><div><h2>Ready to make your move?</h2><p>Pick your plan and get your next session on the calendar.</p></div><a class="button" href="#/pricing">See pricing <span class="arrow">↗</span></a></div>
     </section>
     <section class="wrap hidden" id="pricing-view">
       <div class="page-hero"><div class="eyebrow">No surprises. Just options.</div><h1>Choose your<br><span>loadout.</span></h1><p class="lead">Pick the plan that matches your play style. Every option is built to keep things simple and player-first.</p></div>
@@ -66,9 +66,21 @@
   <script>
     (function(){
       const views={home:document.getElementById('home-view'),pricing:document.getElementById('pricing-view'),info:document.getElementById('info-view')};
-      function render(){const path=location.pathname.replace(/\/+$/,'')||'/';const page=path==='/pricing'?'pricing':path==='/info'?'info':'home';Object.keys(views).forEach(key=>views[key].classList.toggle('hidden',key!==page));document.querySelectorAll('[data-route]').forEach(link=>link.classList.toggle('active',link.dataset.route===page));document.title=(page==='home'?'RAID — Level up your game':page==='pricing'?'Pricing — RAID':'Info — RAID')}
-      document.addEventListener('click',function(event){const link=event.target.closest('a');if(!link||link.origin!==location.origin||!['/','/pricing','/info'].includes(link.pathname))return;event.preventDefault();history.pushState({},'',link.pathname);render();window.scrollTo(0,0)});
-      window.addEventListener('popstate',render);document.getElementById('year').textContent=new Date().getFullYear();render();
+      function getRoute(){
+        const raw=location.hash.replace(/^#\/?/, '').split('?')[0].toLowerCase();
+        if(raw==='pricing')return 'pricing';
+        if(raw==='info')return 'info';
+        return 'home';
+      }
+      function render(){
+        const page=getRoute();
+        Object.keys(views).forEach(key=>views[key].classList.toggle('hidden',key!==page));
+        document.querySelectorAll('[data-route]').forEach(link=>link.classList.toggle('active',link.dataset.route===page));
+        document.title=(page==='home'?'RAID — Level up your game':page==='pricing'?'Pricing — RAID':'Info — RAID');
+      }
+      window.addEventListener('hashchange',function(){render();window.scrollTo(0,0);});
+      document.getElementById('year').textContent=new Date().getFullYear();
+      render();
     })();
   </script>
 </body>
