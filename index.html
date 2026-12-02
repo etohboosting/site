@@ -37,8 +37,8 @@
 
       /* EToH Difficulty Colors */
       --easy-challenging: #4ade80;
-      --intense: #31566d;
-      --intense-outline: #1f3746;
+      --intense: #181a1f;
+      --intense-outline: #0c0d10;
       --remorseless: #ff1e7a;
       --insane: #1e5eff;
       --extreme: #38bdf8;
@@ -79,7 +79,7 @@
       pointer-events: none;
     }
 
-    /* Top bar and slimmer bottom bar framing the image */
+    /* Hard-edged top bar and slimmer bottom bar with no fade/glow */
     .bg-overlay {
       position: fixed;
       inset: 0;
@@ -89,8 +89,8 @@
           180deg,
           #050507 0%,
           #050507 8%,
-          rgba(7, 7, 9, 0.55) 14%,
-          rgba(7, 7, 9, 0.55) 88%,
+          rgba(7, 7, 9, 0.55) 8%,
+          rgba(7, 7, 9, 0.55) 93%,
           #050507 93%,
           #050507 100%
         );
@@ -136,7 +136,7 @@
     }
 
     .etoh-e { color: var(--easy-challenging); }
-    .etoh-t { color: #4f88ab; }
+    .etoh-t { color: #9ca3af; }
     .etoh-o { color: var(--remorseless); }
     .etoh-h { color: var(--extreme); }
 
@@ -449,22 +449,20 @@
       color: var(--easy-challenging);
     }
 
-    /* Intense */
+    /* Intense (gray/blackish, no blue, no glow) */
     .tower-card[data-diff="intense"] {
       border-color: var(--intense-outline);
-      box-shadow: 0 0 14px rgba(31, 55, 70, 0.28);
     }
     .tower-card[data-diff="intense"]:hover {
-      border-color: var(--intense);
-      box-shadow: 0 5px 20px rgba(49, 86, 109, 0.35);
+      border-color: #374151;
     }
     .tower-card[data-diff="intense"] .diff-tag {
-      color: #7ab0d1;
-      background: rgba(49, 86, 109, 0.22);
+      color: #d1d5db;
+      background: var(--intense);
       border-color: var(--intense-outline);
     }
     .tower-card[data-diff="intense"] .tower-title {
-      color: #4f88ab;
+      color: #9ca3af;
     }
 
     /* Remorseless */
@@ -689,8 +687,8 @@
   <header>
     <div class="nav-container">
       <a href="#/" class="brand">
-        <span class="etoh-rainbow" aria-label="EToH">
-          <span class="etoh-e">E</span><span class="etoh-t">T</span><span class="etoh-o">o</span><span class="etoh-h">H</span>
+        <span class="etoh-rainbow" aria-label="ETOH">
+          <span class="etoh-e">E</span><span class="etoh-t">T</span><span class="etoh-o">O</span><span class="etoh-h">H</span>
         </span>
         <span class="brand-sub">BOOSTING</span>
       </a>
@@ -908,7 +906,7 @@
             To purchase a completion, send a direct message on Discord with the tower you want and your details ready:
           </p>
           <div class="discord-pill">
-            <span id="discord-user">mybadbrosry</span>
+            <span id="discord-user">rad_slime123</span>
             <button class="copy-btn" id="copy-discord" type="button">Copy</button>
           </div>
         </div>
@@ -940,7 +938,7 @@
   </main>
 
   <footer>
-    EToH Boosting - DM <strong>mybadbrosry</strong> on Discord to order.
+    EToH Boosting - DM <strong>rad_slime123</strong> on Discord to order.
   </footer>
 
   <script>
@@ -990,7 +988,7 @@
     // Copy Discord username helper
     const copyBtn = document.getElementById("copy-discord");
     copyBtn.addEventListener("click", () => {
-      navigator.clipboard.writeText("mybadbrosry").then(() => {
+      navigator.clipboard.writeText("rad_slime123").then(() => {
         copyBtn.textContent = "Copied!";
         setTimeout(() => {
           copyBtn.textContent = "Copy";
