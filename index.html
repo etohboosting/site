@@ -12,11 +12,11 @@
       --surface-solid: #0d0d12;
       --surface-hover: rgba(20, 20, 29, 0.92);
       --border: #262636;
-      --text: #f3f4f6;
+      --text: #f9fafb;
       --muted: #b3b8c4;
-      --purple: #7c3aed;
-      --purple-hover: #6d28d9;
-      --purple-glow: rgba(124, 58, 237, 0.32);
+      --white: #ffffff;
+      --white-soft: rgba(255, 255, 255, 0.88);
+      --white-glow: rgba(255, 255, 255, 0.18);
 
       /* EToH Difficulty Colors */
       --easy-challenging: #4ade80;
@@ -63,14 +63,14 @@
       inset: 0;
       z-index: -1;
       background:
-        linear-gradient(180deg, rgba(7, 7, 9, 0.72) 0%, rgba(7, 7, 9, 0.84) 55%, rgba(7, 7, 9, 0.93) 100%),
-        radial-gradient(circle at top, rgba(124, 58, 237, 0.16), transparent 60%);
+        linear-gradient(180deg, rgba(7, 7, 9, 0.72) 0%, rgba(7, 7, 9, 0.85) 55%, rgba(7, 7, 9, 0.94) 100%),
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 60%);
       pointer-events: none;
     }
 
     /* Navigation */
     header {
-      background-color: rgba(7, 7, 9, 0.82);
+      background-color: rgba(7, 7, 9, 0.84);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -93,7 +93,7 @@
       font-weight: 800;
       font-size: 1.12rem;
       letter-spacing: 0.04em;
-      color: var(--text);
+      color: var(--white);
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -104,17 +104,28 @@
       width: 30px;
       height: 30px;
       border-radius: 8px;
-      background: linear-gradient(135deg, rgba(124, 58, 237, 0.28), rgba(124, 58, 237, 0.1));
-      border: 1px solid rgba(167, 139, 250, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 14px var(--purple-glow);
+      box-shadow: 0 0 12px var(--white-glow);
       flex-shrink: 0;
     }
 
-    .brand span {
-      color: #a78bfa;
+    .etoh-rainbow {
+      display: inline-flex;
+      letter-spacing: 0.05em;
+      font-weight: 900;
+    }
+
+    .etoh-e { color: var(--easy-challenging); }
+    .etoh-t { color: var(--intense); }
+    .etoh-o { color: var(--remorseless); }
+    .etoh-h { color: var(--extreme); }
+
+    .brand-sub {
+      color: var(--white);
     }
 
     nav {
@@ -134,14 +145,15 @@
     }
 
     .nav-link:hover {
-      color: var(--text);
+      color: var(--white);
       background-color: var(--surface);
     }
 
     .nav-link.active {
-      color: #fff;
-      background-color: var(--purple);
-      box-shadow: 0 0 14px var(--purple-glow);
+      color: #070709;
+      background-color: var(--white);
+      font-weight: 600;
+      box-shadow: 0 0 14px var(--white-glow);
     }
 
     /* Main Container */
@@ -176,7 +188,7 @@
     /* Hero / Home */
     .hero {
       padding: 2.5rem;
-      background: rgba(10, 10, 15, 0.76);
+      background: rgba(10, 10, 15, 0.78);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -189,9 +201,9 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #c4b5fd;
-      background: rgba(124, 58, 237, 0.18);
-      border: 1px solid rgba(124, 58, 237, 0.4);
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       padding: 0.3rem 0.75rem;
       border-radius: 999px;
       margin-bottom: 1.1rem;
@@ -203,6 +215,7 @@
       line-height: 1.2;
       margin-bottom: 1rem;
       letter-spacing: -0.02em;
+      color: var(--white);
     }
 
     .hero p {
@@ -229,7 +242,7 @@
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .btn:hover {
@@ -237,31 +250,32 @@
     }
 
     .btn-primary {
-      background-color: var(--purple);
-      color: #fff;
-      box-shadow: 0 4px 18px var(--purple-glow);
+      background-color: var(--white);
+      color: #070709;
+      box-shadow: 0 4px 16px var(--white-glow);
     }
 
     .btn-primary:hover {
-      background-color: var(--purple-hover);
-      box-shadow: 0 6px 22px rgba(124, 58, 237, 0.45);
+      background-color: #e5e7eb;
+      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.26);
     }
 
     .btn-secondary {
       background-color: var(--surface);
-      color: var(--text);
-      border-color: var(--border);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.28);
     }
 
     .btn-secondary:hover {
       background-color: var(--surface-hover);
-      border-color: #3a3a52;
+      border-color: var(--white);
     }
 
     .home-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.25rem;
+      align-items: stretch;
     }
 
     .feature-card {
@@ -270,19 +284,23 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      height: 100%;
       transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
     }
 
     .feature-card:hover {
       background-color: var(--surface-hover);
-      border-color: rgba(124, 58, 237, 0.5);
+      border-color: rgba(255, 255, 255, 0.45);
       transform: translateY(-2px);
     }
 
     .feature-card h3 {
       font-size: 1.05rem;
       margin-bottom: 0.45rem;
-      color: #fff;
+      color: var(--white);
     }
 
     .feature-card p {
@@ -297,9 +315,9 @@
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 1rem;
-      margin-bottom: 1.8rem;
+      margin-bottom: 1.4rem;
       padding: 1.25rem 1.5rem;
-      background: rgba(10, 10, 15, 0.76);
+      background: rgba(10, 10, 15, 0.78);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -308,11 +326,26 @@
     .section-header h2 {
       font-size: 1.75rem;
       font-weight: 700;
+      color: var(--white);
     }
 
     .section-header p {
       color: var(--muted);
       font-size: 0.95rem;
+    }
+
+    .pricing-notes {
+      background-color: var(--surface);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.35rem;
+      margin-bottom: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      color: var(--white-soft);
+      font-size: 0.94rem;
     }
 
     .filter-box {
@@ -331,7 +364,7 @@
 
     select {
       background-color: var(--surface-solid);
-      color: var(--text);
+      color: var(--white);
       border: 1px solid var(--border);
       padding: 0.62rem 1rem;
       border-radius: 7px;
@@ -344,7 +377,7 @@
 
     select:focus,
     select:hover {
-      border-color: var(--purple);
+      border-color: var(--white);
     }
 
     select option:disabled {
@@ -354,8 +387,9 @@
 
     .tower-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.25rem;
+      align-items: stretch;
     }
 
     .tower-card {
@@ -363,25 +397,26 @@
       backdrop-filter: blur(8px);
       border: 1.5px solid var(--border);
       border-radius: 12px;
-      padding: 1.4rem;
+      padding: 1.35rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.2rem;
+      gap: 1.15rem;
+      height: 100%;
       transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
 
     .tower-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
     }
 
     /* Easy-Challenging */
     .tower-card[data-diff="easy-challenging"] {
       border-color: var(--easy-challenging);
-      box-shadow: 0 0 18px rgba(74, 222, 128, 0.16), inset 0 1px 0 rgba(74, 222, 128, 0.2);
+      box-shadow: 0 0 16px rgba(74, 222, 128, 0.14);
     }
     .tower-card[data-diff="easy-challenging"]:hover {
-      box-shadow: 0 6px 26px rgba(74, 222, 128, 0.3);
+      box-shadow: 0 5px 22px rgba(74, 222, 128, 0.26);
     }
     .tower-card[data-diff="easy-challenging"] .diff-tag {
       color: #86efac;
@@ -392,13 +427,30 @@
       color: var(--easy-challenging);
     }
 
+    /* Intense */
+    .tower-card[data-diff="intense"] {
+      border-color: var(--intense);
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.15);
+    }
+    .tower-card[data-diff="intense"]:hover {
+      box-shadow: 0 5px 22px rgba(239, 68, 68, 0.28);
+    }
+    .tower-card[data-diff="intense"] .diff-tag {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.42);
+    }
+    .tower-card[data-diff="intense"] .tower-title {
+      color: var(--intense);
+    }
+
     /* Remorseless */
     .tower-card[data-diff="remorseless"] {
       border-color: var(--remorseless);
-      box-shadow: 0 0 18px rgba(255, 30, 122, 0.16), inset 0 1px 0 rgba(255, 30, 122, 0.22);
+      box-shadow: 0 0 16px rgba(255, 30, 122, 0.15);
     }
     .tower-card[data-diff="remorseless"]:hover {
-      box-shadow: 0 6px 26px rgba(255, 30, 122, 0.32);
+      box-shadow: 0 5px 22px rgba(255, 30, 122, 0.28);
     }
     .tower-card[data-diff="remorseless"] .diff-tag {
       color: #ff6aa8;
@@ -412,10 +464,10 @@
     /* Insane */
     .tower-card[data-diff="insane"] {
       border-color: var(--insane);
-      box-shadow: 0 0 18px rgba(30, 94, 255, 0.18), inset 0 1px 0 rgba(96, 148, 255, 0.24);
+      box-shadow: 0 0 16px rgba(30, 94, 255, 0.16);
     }
     .tower-card[data-diff="insane"]:hover {
-      box-shadow: 0 6px 26px rgba(30, 94, 255, 0.34);
+      box-shadow: 0 5px 22px rgba(30, 94, 255, 0.3);
     }
     .tower-card[data-diff="insane"] .diff-tag {
       color: #7aa7ff;
@@ -429,10 +481,10 @@
     /* Extreme */
     .tower-card[data-diff="extreme"] {
       border-color: var(--extreme);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(56, 189, 248, 0.24);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.16);
     }
     .tower-card[data-diff="extreme"]:hover {
-      box-shadow: 0 6px 26px rgba(56, 189, 248, 0.32);
+      box-shadow: 0 5px 22px rgba(56, 189, 248, 0.28);
     }
     .tower-card[data-diff="extreme"] .diff-tag {
       color: #7dd3fc;
@@ -455,25 +507,21 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      padding: 0.24rem 0.62rem;
+      padding: 0.22rem 0.6rem;
       border-radius: 5px;
       border: 1px solid transparent;
     }
 
-    .price-tag {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #fff;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 0.2rem 0.65rem;
-      border-radius: 6px;
+    .price-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
     }
 
     .tower-title {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      margin-top: 0.8rem;
+      margin-top: 0.75rem;
     }
 
     .tower-sub {
@@ -484,7 +532,7 @@
 
     .card-btn {
       width: 100%;
-      padding: 0.6rem 1rem;
+      padding: 0.58rem 1rem;
       font-size: 0.88rem;
     }
 
@@ -506,7 +554,7 @@
     .info-card h3 {
       font-size: 1.12rem;
       margin-bottom: 0.65rem;
-      color: #fff;
+      color: var(--white);
     }
 
     .info-card p,
@@ -539,42 +587,42 @@
       align-items: center;
       gap: 0.6rem;
       background-color: rgba(20, 20, 31, 0.92);
-      border: 1px solid var(--purple);
+      border: 1px solid rgba(255, 255, 255, 0.45);
       padding: 0.55rem 0.95rem;
       border-radius: 7px;
       margin-top: 0.75rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.98rem;
-      color: #fff;
+      color: var(--white);
     }
 
     .copy-btn {
-      background: var(--purple);
-      color: #fff;
+      background: var(--white);
+      color: #070709;
       border: none;
       padding: 0.3rem 0.65rem;
       border-radius: 5px;
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: background 0.2s ease;
     }
 
     .copy-btn:hover {
-      background: var(--purple-hover);
+      background: #e5e7eb;
     }
 
     .notice-card {
-      background-color: rgba(124, 58, 237, 0.14);
-      border: 1px solid rgba(167, 139, 250, 0.5);
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
     .notice-card h3 {
-      color: #e9d5ff;
+      color: var(--white);
     }
 
     .notice-card p {
-      color: #f3f4f6;
+      color: var(--white-soft);
     }
 
     footer {
@@ -587,6 +635,13 @@
       font-size: 0.85rem;
     }
 
+    @media (max-width: 860px) {
+      .home-grid,
+      .tower-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 600px) {
       h1 {
         font-size: 1.85rem;
@@ -596,6 +651,10 @@
       }
       .nav-container {
         padding: 0.85rem 1rem;
+      }
+      .home-grid,
+      .tower-grid {
+        grid-template-columns: minmax(0, 1fr);
       }
     }
   </style>
@@ -608,14 +667,19 @@
     <div class="nav-container">
       <a href="#/" class="brand">
         <span class="brand-icon" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ddd6fe" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M7 20V6l5-3 5 3v14" />
             <path d="M5 20h14" />
             <path d="M10 11h4" />
             <path d="M10 15h4" />
           </svg>
         </span>
-        <span>EToH <span>BOOSTING</span></span>
+        <span>
+          <span class="etoh-rainbow" aria-label="EToH">
+            <span class="etoh-e">E</span><span class="etoh-t">T</span><span class="etoh-o">o</span><span class="etoh-h">H</span>
+          </span>
+          <span class="brand-sub">BOOSTING</span>
+        </span>
       </a>
       <nav>
         <a href="#/" class="nav-link" data-route="/">Home</a>
@@ -644,7 +708,7 @@
       <div class="home-grid">
         <div class="feature-card">
           <h3>Tower Lineup</h3>
-          <p>Completions across Easy-Challenging, Remorseless, Insane, and Extreme towers with clear pricing.</p>
+          <p>Completions across Easy-Challenging, Intense, Remorseless, Insane, and Extreme towers with clear pricing.</p>
         </div>
         <div class="feature-card">
           <h3>Passkey Friendly</h3>
@@ -669,7 +733,7 @@
           <select id="difficulty-select">
             <option value="all">All Available Difficulties</option>
             <option value="easy-challenging">Easy-Challenging</option>
-            <option value="intense" disabled>Intense (Unavailable)</option>
+            <option value="intense">Intense</option>
             <option value="remorseless">Remorseless</option>
             <option value="insane">Insane</option>
             <option value="extreme">Extreme</option>
@@ -679,16 +743,34 @@
         </div>
       </div>
 
+      <div class="pricing-notes">
+        <p>All payments can be covered with Robux, at around 100 Robux per euro (tax covered by me).</p>
+        <p>More towers in the future probably. Or not.</p>
+      </div>
+
       <div class="tower-grid" id="tower-grid">
         <!-- Easy-Challenging -->
         <div class="tower-card" data-diff="easy-challenging">
           <div>
             <div class="tower-top">
               <span class="diff-tag">Easy-Challenging</span>
-              <span class="price-tag">100 Robux</span>
+              <span class="price-text">&euro;1</span>
             </div>
             <div class="tower-title">Any Easy-Challenging Tower</div>
             <div class="tower-sub">Choice of Easy, Medium, Hard, Difficult, or Challenging</div>
+          </div>
+          <a href="#/info" class="btn btn-primary card-btn">Order via Discord</a>
+        </div>
+
+        <!-- Intense -->
+        <div class="tower-card" data-diff="intense">
+          <div>
+            <div class="tower-top">
+              <span class="diff-tag">Intense</span>
+              <span class="price-text">&euro;1.50</span>
+            </div>
+            <div class="tower-title">Tower of Impossible Expectations</div>
+            <div class="tower-sub">ToIE</div>
           </div>
           <a href="#/info" class="btn btn-primary card-btn">Order via Discord</a>
         </div>
@@ -698,7 +780,7 @@
           <div>
             <div class="tower-top">
               <span class="diff-tag">Remorseless</span>
-              <span class="price-tag">&euro;2</span>
+              <span class="price-text">&euro;2</span>
             </div>
             <div class="tower-title">Tower of True Skill</div>
             <div class="tower-sub">ToTS</div>
@@ -711,7 +793,7 @@
           <div>
             <div class="tower-top">
               <span class="diff-tag">Insane</span>
-              <span class="price-tag">&euro;5</span>
+              <span class="price-text">&euro;5</span>
             </div>
             <div class="tower-title">Tower of Double Trouble</div>
             <div class="tower-sub">ToDT</div>
@@ -723,7 +805,7 @@
           <div>
             <div class="tower-top">
               <span class="diff-tag">Insane</span>
-              <span class="price-tag">&euro;5</span>
+              <span class="price-text">&euro;5</span>
             </div>
             <div class="tower-title">Tower of Difficulty Chart</div>
             <div class="tower-sub">ToDC</div>
@@ -735,7 +817,7 @@
           <div>
             <div class="tower-top">
               <span class="diff-tag">Insane</span>
-              <span class="price-tag">&euro;5</span>
+              <span class="price-text">&euro;5</span>
             </div>
             <div class="tower-title">Tower of Unsettling Heights</div>
             <div class="tower-sub">ToUH</div>
@@ -747,7 +829,7 @@
           <div>
             <div class="tower-top">
               <span class="diff-tag">Insane</span>
-              <span class="price-tag">&euro;5</span>
+              <span class="price-text">&euro;5</span>
             </div>
             <div class="tower-title">Tower of Curved Ascent</div>
             <div class="tower-sub">ToCA</div>
@@ -759,7 +841,7 @@
           <div>
             <div class="tower-top">
               <span class="diff-tag">Insane</span>
-              <span class="price-tag">&euro;5</span>
+              <span class="price-text">&euro;5</span>
             </div>
             <div class="tower-title">Tower of Inevitable Failure</div>
             <div class="tower-sub">ToIF</div>
@@ -772,7 +854,7 @@
           <div>
             <div class="tower-top">
               <span class="diff-tag">Extreme</span>
-              <span class="price-tag">&euro;10</span>
+              <span class="price-text">&euro;10</span>
             </div>
             <div class="tower-title">Tower of Hopeless Hell</div>
             <div class="tower-sub">ToHH</div>
@@ -792,7 +874,7 @@
       </div>
 
       <div class="empty-vouches">
-        No vouches yet.
+        No vouches yet. Since the project is entirely new and unadvertized
       </div>
     </section>
 
@@ -821,7 +903,7 @@
           <h3>2. Payment Process &amp; Accepted Methods</h3>
           <ul>
             <li><strong>Split or Post-Completion Payment:</strong> You can pay half the price at the start and the remaining half at the end, or pay the whole price at the end of the completion if you feel comfortable enough.</li>
-            <li><strong>Accepted Payment Methods:</strong> Vouchers and Robux.</li>
+            <li><strong>Accepted Payment Methods:</strong> Vouchers and Robux (all payments can be covered with Robux, at around 100 Robux per euro, tax covered by me).</li>
           </ul>
         </div>
 
