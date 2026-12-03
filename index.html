@@ -9,20 +9,31 @@
   <meta name="keywords" content="etohboosting, etoh boosting, etoh boost, EToH tower completions, tower completions, EToH help, tower help, EToH tower help, boosting help, Eternal Towers of Hell boosting, Eternal Towers of Hell tower completions, EToH services, tower boost service" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://etohboosting.github.io/site/" />
-  <link rel="icon" type="image/png" href="./etohlogo.png" />
+  <link rel="icon" type="image/png" href="https://etohboosting.github.io/site/etohlogo.png" />
+  <link rel="shortcut icon" type="image/png" href="https://etohboosting.github.io/site/etohlogo.png" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ETOH Boosting" />
   <meta property="og:title" content="ETOH Boosting | Tower Completions" />
   <meta property="og:description" content="Struggling on annoying towers such as ToTS, ToIF, ToCA or even ToHH? Then hit me up, ill complete them for you in no time." />
   <meta property="og:url" content="https://etohboosting.github.io/site/" />
   <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "ETOH Boosting",
-      "alternateName": ["etohboosting", "etoh boost", "etoh boosting"],
-      "description": "Struggling on annoying towers such as ToTS, ToIF, ToCA or even ToHH? Then hit me up, ill complete them for you in no time.",
-      "url": "https://etohboosting.github.io/site/"
-    }
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "ETOH Boosting",
+        "alternateName": ["etohboosting", "ETOH Boosting"],
+        "url": "https://etohboosting.github.io/site/"
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "ETOH Boosting",
+        "alternateName": ["etohboosting", "etoh boost", "etoh boosting"],
+        "description": "Struggling on annoying towers such as ToTS, ToIF, ToCA or even ToHH? Then hit me up, ill complete them for you in no time.",
+        "url": "https://etohboosting.github.io/site/"
+      }
+    ]
   </script>
   <style>
     :root {
@@ -269,8 +280,13 @@
       transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    .btn:hover {
+    .btn:hover:not(:disabled) {
       transform: translateY(-2px);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: default;
     }
 
     .btn-primary {
@@ -279,7 +295,7 @@
       box-shadow: 0 4px 16px var(--white-glow);
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background-color: #e5e7eb;
       box-shadow: 0 6px 20px rgba(255, 255, 255, 0.26);
     }
@@ -290,7 +306,7 @@
       border-color: rgba(255, 255, 255, 0.28);
     }
 
-    .btn-secondary:hover {
+    .btn-secondary:hover:not(:disabled) {
       background-color: var(--surface-hover);
       border-color: var(--white);
     }
@@ -608,15 +624,142 @@
       margin-top: 0.5rem;
     }
 
-    .empty-vouches {
-      text-align: center;
-      padding: 2.5rem 1.5rem;
+    .vouch-counter-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 1.35rem 1.5rem;
       background-color: var(--surface);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 12px;
+      margin-bottom: 1.35rem;
+    }
+
+    .vouch-counter-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .vouch-counter-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--muted);
-      font-size: 1rem;
+    }
+
+    .vouch-counter-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .vouch-counter-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Vouch Slots Grid */
+    .vouch-slots {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .vouch-slot {
+      background-color: var(--surface);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .vouch-slot-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .vouch-slot-meta {
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--muted);
+    }
+
+    .vouch-box {
+      position: relative;
+      background: rgba(8, 8, 12, 0.68);
+      border: 1px dashed rgba(255, 255, 255, 0.24);
+      border-radius: 9px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 110px;
+    }
+
+    .vouch-box-top {
+      width: 100%;
+      min-height: 108px;
+      max-height: 170px;
+    }
+
+    .vouch-bottom-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.95rem;
+    }
+
+    .vouch-box-bottom {
+      min-height: 220px;
+      max-height: 300px;
+    }
+
+    .vouch-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .vouch-box-label {
+      position: absolute;
+      top: 0.45rem;
+      left: 0.55rem;
+      z-index: 2;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: rgba(7, 7, 9, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.15rem 0.48rem;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .vouch-placeholder {
+      padding: 1rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
     }
 
     .discord-pill {
@@ -698,7 +841,8 @@
         padding: 0.85rem 1rem;
       }
       .home-grid,
-      .tower-grid {
+      .tower-grid,
+      .vouch-bottom-row {
         grid-template-columns: minmax(0, 1fr);
       }
       .footer-inner {
@@ -924,12 +1068,69 @@
       <div class="section-header">
         <div>
           <h2>Vouches</h2>
-          <p>Completed orders and buyer feedback.</p>
+          <p>Completed orders, redacted proof, and buyer feedback.</p>
         </div>
       </div>
 
-      <div class="empty-vouches">
-        No vouches yet, since the project is brand new and unadvertised.
+      <div class="vouch-counter-card">
+        <div class="vouch-counter-info">
+          <span class="vouch-counter-label">Community Vouch Counter</span>
+          <span class="vouch-counter-value" id="vouch-count">0</span>
+          <span class="vouch-counter-sub">Completed an order? Leave a vouch below.</span>
+        </div>
+        <button class="btn btn-primary" id="vouch-btn" type="button">+ Vouch</button>
+      </div>
+
+      <div class="vouch-slots" id="vouch-slots">
+        <!-- Slot 1 -->
+        <div class="vouch-slot" data-slot="1">
+          <div class="vouch-slot-header">
+            <span>Vouch Slot #1</span>
+            <span class="vouch-slot-meta">Win Message &bull; Medal Clip &bull; Discord Proof</span>
+          </div>
+
+          <div class="vouch-box vouch-box-top" data-vouch-img="W1">
+            <span class="vouch-box-label">Win Message (W1)</span>
+            <span class="vouch-placeholder">Add W1 image to repo root to display</span>
+          </div>
+
+          <div class="vouch-bottom-row">
+            <div class="vouch-box vouch-box-bottom" data-vouch-img="M1">
+              <span class="vouch-box-label">Medal Clip (M1)</span>
+              <span class="vouch-placeholder">Add M1 image to repo root to display</span>
+            </div>
+
+            <div class="vouch-box vouch-box-bottom" data-vouch-img="D1">
+              <span class="vouch-box-label">Discord Message (D1)</span>
+              <span class="vouch-placeholder">Add D1 image to repo root to display</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slot 2 -->
+        <div class="vouch-slot" data-slot="2">
+          <div class="vouch-slot-header">
+            <span>Vouch Slot #2</span>
+            <span class="vouch-slot-meta">Win Message &bull; Medal Clip &bull; Discord Proof</span>
+          </div>
+
+          <div class="vouch-box vouch-box-top" data-vouch-img="W2">
+            <span class="vouch-box-label">Win Message (W2)</span>
+            <span class="vouch-placeholder">Add W2 image to repo root to display</span>
+          </div>
+
+          <div class="vouch-bottom-row">
+            <div class="vouch-box vouch-box-bottom" data-vouch-img="M2">
+              <span class="vouch-box-label">Medal Clip (M2)</span>
+              <span class="vouch-placeholder">Add M2 image to repo root to display</span>
+            </div>
+
+            <div class="vouch-box vouch-box-bottom" data-vouch-img="D2">
+              <span class="vouch-box-label">Discord Message (D2)</span>
+              <span class="vouch-placeholder">Add D2 image to repo root to display</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1059,6 +1260,92 @@
           copyBtn.textContent = "Copy";
         }, 1800);
       });
+    });
+
+    // Case-insensitive image resolver for vouch slots (e.g., W1, w1, M1, m1, D1, d1)
+    function loadVouchImages() {
+      const boxes = document.querySelectorAll("[data-vouch-img]");
+      const extensions = ["png", "jpg", "jpeg", "webp"];
+
+      boxes.forEach((box) => {
+        const baseName = box.dataset.vouchImg;
+        const placeholder = box.querySelector(".vouch-placeholder");
+        const candidates = [];
+
+        [baseName.toUpperCase(), baseName.toLowerCase()].forEach((casing) => {
+          extensions.forEach((ext) => {
+            candidates.push(`./${casing}.${ext}`);
+            candidates.push(`./${casing}.${ext.toUpperCase()}`);
+          });
+        });
+
+        function tryNext(index) {
+          if (index >= candidates.length) return;
+          const testImg = new Image();
+          testImg.onload = () => {
+            if (placeholder) placeholder.remove();
+            testImg.alt = `${baseName} proof screenshot`;
+            box.appendChild(testImg);
+          };
+          testImg.onerror = () => tryNext(index + 1);
+          testImg.src = candidates[index];
+        }
+
+        tryNext(0);
+      });
+    }
+
+    // Global Vouch Counter (CounterAPI)
+    const vouchCountEl = document.getElementById("vouch-count");
+    const vouchBtn = document.getElementById("vouch-btn");
+    const VOUCH_API_BASE = "https://api.counterapi.dev/v1/etohboosting-site/vouches";
+    const VOUCH_STORAGE_KEY = "etohboosting_vouched_v1";
+
+    if (localStorage.getItem(VOUCH_STORAGE_KEY) === "true") {
+      vouchBtn.textContent = "Vouched ✓";
+      vouchBtn.disabled = true;
+    }
+
+    async function loadVouchCount() {
+      try {
+        const res = await fetch(VOUCH_API_BASE);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (typeof data.count === "number") {
+          vouchCountEl.textContent = data.count;
+        }
+      } catch (err) {
+        // Keep default 0 if offline or blocked
+      }
+    }
+
+    vouchBtn.addEventListener("click", async () => {
+      if (localStorage.getItem(VOUCH_STORAGE_KEY) === "true") return;
+      vouchBtn.disabled = true;
+      vouchBtn.textContent = "Saving...";
+
+      try {
+        const res = await fetch(`${VOUCH_API_BASE}/up`);
+        if (res.ok) {
+          const data = await res.json();
+          if (typeof data.count === "number") {
+            vouchCountEl.textContent = data.count;
+          }
+          localStorage.setItem(VOUCH_STORAGE_KEY, "true");
+          vouchBtn.textContent = "Vouched ✓";
+        } else {
+          vouchBtn.disabled = false;
+          vouchBtn.textContent = "+ Vouch";
+        }
+      } catch (err) {
+        vouchBtn.disabled = false;
+        vouchBtn.textContent = "+ Vouch";
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadVouchCount();
+      loadVouchImages();
     });
   </script>
 </body>
