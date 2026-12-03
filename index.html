@@ -1,1353 +1,289 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google-site-verification" content="osTRjFGigvSBTy_o8vpmEwGlZQ8szThs7nre7clW_D4" />
-  <title>ETOH Boosting | Tower Completions</title>
-  <meta name="description" content="Struggling on annoying towers such as ToTS, ToIF, ToCA or even ToHH? Then hit me up, ill complete them for you in no time." />
-  <meta name="keywords" content="etohboosting, etoh boosting, etoh boost, EToH tower completions, tower completions, EToH help, tower help, EToH tower help, boosting help, Eternal Towers of Hell boosting, Eternal Towers of Hell tower completions, EToH services, tower boost service" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://etohboosting.github.io/site/" />
-  <link rel="icon" type="image/png" href="https://etohboosting.github.io/site/etohlogo.png" />
-  <link rel="shortcut icon" type="image/png" href="https://etohboosting.github.io/site/etohlogo.png" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="ETOH Boosting" />
-  <meta property="og:title" content="ETOH Boosting | Tower Completions" />
-  <meta property="og:description" content="Struggling on annoying towers such as ToTS, ToIF, ToCA or even ToHH? Then hit me up, ill complete them for you in no time." />
-  <meta property="og:url" content="https://etohboosting.github.io/site/" />
-  <script type="application/ld+json">
-    [
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "ETOH Boosting",
-        "alternateName": ["etohboosting", "ETOH Boosting"],
-        "url": "https://etohboosting.github.io/site/"
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "Service",
-        "name": "ETOH Boosting",
-        "alternateName": ["etohboosting", "etoh boost", "etoh boosting"],
-        "description": "Struggling on annoying towers such as ToTS, ToIF, ToCA or even ToHH? Then hit me up, ill complete them for you in no time.",
-        "url": "https://etohboosting.github.io/site/"
-      }
-    ]
-  </script>
-  <style>
-    :root {
-      --bg: #070709;
-      --surface: rgba(13, 13, 18, 0.54);
-      --surface-solid: #0d0d12;
-      --surface-hover: rgba(20, 20, 29, 0.65);
-      --border: #262636;
-      --text: #f9fafb;
-      --muted: #b3b8c4;
-      --white: #ffffff;
-      --white-soft: rgba(255, 255, 255, 0.88);
-      --white-glow: rgba(255, 255, 255, 0.18);
-
-      /* EToH Difficulty Colors */
-      --easy-challenging: #4ade80;
-      --intense: #181a1f;
-      --intense-outline: #0c0d10;
-      --remorseless: #ff1e7a;
-      --insane: #1e5eff;
-      --extreme: #38bdf8;
-      --terrifying: #00e5ff;
-      --catastrophic: #ffffff;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* Full-screen background image from repo root */
-    .bg-layer {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -2;
-      background-image: url("./etohbg.png");
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-      opacity: 1;
-      pointer-events: none;
-    }
-
-    /* Hard-edged top bar and slimmer bottom bar with no fade/glow */
-    .bg-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background:
-        linear-gradient(
-          180deg,
-          #050507 0%,
-          #050507 8%,
-          rgba(7, 7, 9, 0.35) 8%,
-          rgba(7, 7, 9, 0.35) 93%,
-          #050507 93%,
-          #050507 100%
-        );
-      pointer-events: none;
-    }
-
-    /* Navigation */
-    header {
-      background-color: rgba(7, 7, 9, 0.54);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-
-    .nav-container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0.95rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      font-weight: 800;
-      font-size: 1.12rem;
-      letter-spacing: 0.04em;
-      color: var(--white);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .etoh-rainbow {
-      display: inline-flex;
-      letter-spacing: 0.05em;
-      font-weight: 900;
-    }
-
-    .etoh-e { color: var(--easy-challenging); }
-    .etoh-t { color: #9ca3af; }
-    .etoh-o { color: var(--remorseless); }
-    .etoh-h { color: var(--extreme); }
-
-    .brand-sub {
-      color: var(--white);
-    }
-
-    nav {
-      display: flex;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-    }
-
-    .nav-link {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
-      padding: 0.45rem 0.9rem;
-      border-radius: 6px;
-      transition: all 0.2s ease;
-    }
-
-    .nav-link:hover {
-      color: var(--white);
-      background-color: var(--surface);
-    }
-
-    .nav-link.active {
-      color: #070709;
-      background-color: var(--white);
-      font-weight: 600;
-      box-shadow: 0 0 14px var(--white-glow);
-    }
-
-    /* Main Container */
-    main {
-      max-width: 980px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 2.5rem 1.5rem 4rem;
-      flex: 1;
-    }
-
-    .view {
-      display: none;
-      animation: fadeSlideUp 0.28s ease forwards;
-    }
-
-    .view.active {
-      display: block;
-    }
-
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Hero / Home */
-    .hero {
-      padding: 2.5rem;
-      background: rgba(10, 10, 15, 0.48);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      margin-bottom: 2rem;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--white);
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
-      margin-bottom: 1.1rem;
-    }
-
-    h1 {
-      font-size: 2.35rem;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 1rem;
-      letter-spacing: -0.02em;
-      color: var(--white);
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 620px;
-      margin-bottom: 1.8rem;
-    }
-
-    .ai-note {
-      margin-top: 1.25rem;
-      font-size: 0.82rem;
-      color: #9ca3af;
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 0.85rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.7rem 1.35rem;
-      border-radius: 7px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .btn:hover:not(:disabled) {
-      transform: translateY(-2px);
-    }
-
-    .btn:disabled {
-      opacity: 0.65;
-      cursor: default;
-    }
-
-    .btn-primary {
-      background-color: var(--white);
-      color: #070709;
-      box-shadow: 0 4px 16px var(--white-glow);
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background-color: #e5e7eb;
-      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.26);
-    }
-
-    .btn-secondary {
-      background-color: var(--surface);
-      color: var(--white);
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      background-color: var(--surface-hover);
-      border-color: var(--white);
-    }
-
-    .home-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.25rem;
-      align-items: stretch;
-    }
-
-    .feature-card {
-      background-color: var(--surface);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.4rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      height: 100%;
-      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
-    }
-
-    .feature-card:hover {
-      background-color: var(--surface-hover);
-      border-color: rgba(255, 255, 255, 0.45);
-      transform: translateY(-2px);
-    }
-
-    .feature-card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 0.45rem;
-      color: var(--white);
-    }
-
-    .feature-card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    /* Pricing View */
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1.4rem;
-      padding: 1.25rem 1.5rem;
-      background: rgba(10, 10, 15, 0.48);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-
-    .section-header h2 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: var(--white);
-    }
-
-    .section-header p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .section-header .read-carefully {
-      display: inline-block;
-      margin-top: 0.55rem;
-      padding: 0.45rem 0.9rem;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1.5px solid var(--white);
-      border-radius: 8px;
-      color: var(--white);
-      font-size: 1.02rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      box-shadow: 0 0 16px rgba(255, 255, 255, 0.18);
-    }
-
-    .pricing-notes {
-      background-color: var(--surface);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.35rem;
-      margin-bottom: 1.6rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      color: var(--white-soft);
-      font-size: 0.94rem;
-    }
-
-    .filter-box {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    .filter-box label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    select {
-      background-color: var(--surface-solid);
-      color: var(--white);
-      border: 1px solid var(--border);
-      padding: 0.62rem 1rem;
-      border-radius: 7px;
-      font-size: 0.95rem;
-      outline: none;
-      cursor: pointer;
-      min-width: 240px;
-      transition: border-color 0.2s ease;
-    }
-
-    select:focus,
-    select:hover {
-      border-color: var(--white);
-    }
-
-    select option:disabled {
-      color: #52525b;
-      background-color: #09090d;
-    }
-
-    .tower-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.25rem;
-      align-items: stretch;
-    }
-
-    .tower-card {
-      background: linear-gradient(180deg, rgba(16, 16, 24, 0.58) 0%, rgba(11, 11, 16, 0.62) 100%);
-      backdrop-filter: blur(8px);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 1.35rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.15rem;
-      height: 100%;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-    }
-
-    .tower-card:hover {
-      transform: translateY(-3px);
-    }
-
-    /* Easy-Challenging */
-    .tower-card[data-diff="easy-challenging"] {
-      border-color: var(--easy-challenging);
-      box-shadow: 0 0 16px rgba(74, 222, 128, 0.14);
-    }
-    .tower-card[data-diff="easy-challenging"]:hover {
-      box-shadow: 0 5px 22px rgba(74, 222, 128, 0.26);
-    }
-    .tower-card[data-diff="easy-challenging"] .diff-tag {
-      color: #86efac;
-      background: rgba(74, 222, 128, 0.14);
-      border-color: rgba(74, 222, 128, 0.4);
-    }
-    .tower-card[data-diff="easy-challenging"] .tower-title {
-      color: var(--easy-challenging);
-    }
-
-    /* Intense (gray/blackish, no blue, no glow) */
-    .tower-card[data-diff="intense"] {
-      border-color: var(--intense-outline);
-    }
-    .tower-card[data-diff="intense"]:hover {
-      border-color: #374151;
-    }
-    .tower-card[data-diff="intense"] .diff-tag {
-      color: #d1d5db;
-      background: var(--intense);
-      border-color: var(--intense-outline);
-    }
-    .tower-card[data-diff="intense"] .tower-title {
-      color: #9ca3af;
-    }
-
-    /* Remorseless */
-    .tower-card[data-diff="remorseless"] {
-      border-color: var(--remorseless);
-      box-shadow: 0 0 16px rgba(255, 30, 122, 0.15);
-    }
-    .tower-card[data-diff="remorseless"]:hover {
-      box-shadow: 0 5px 22px rgba(255, 30, 122, 0.28);
-    }
-    .tower-card[data-diff="remorseless"] .diff-tag {
-      color: #ff6aa8;
-      background: rgba(255, 30, 122, 0.15);
-      border-color: rgba(255, 30, 122, 0.42);
-    }
-    .tower-card[data-diff="remorseless"] .tower-title {
-      color: var(--remorseless);
-    }
-
-    /* Insane */
-    .tower-card[data-diff="insane"] {
-      border-color: var(--insane);
-      box-shadow: 0 0 16px rgba(30, 94, 255, 0.16);
-    }
-    .tower-card[data-diff="insane"]:hover {
-      box-shadow: 0 5px 22px rgba(30, 94, 255, 0.3);
-    }
-    .tower-card[data-diff="insane"] .diff-tag {
-      color: #7aa7ff;
-      background: rgba(30, 94, 255, 0.16);
-      border-color: rgba(30, 94, 255, 0.45);
-    }
-    .tower-card[data-diff="insane"] .tower-title {
-      color: #6094ff;
-    }
-
-    /* Extreme */
-    .tower-card[data-diff="extreme"] {
-      border-color: var(--extreme);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.16);
-    }
-    .tower-card[data-diff="extreme"]:hover {
-      box-shadow: 0 5px 22px rgba(56, 189, 248, 0.28);
-    }
-    .tower-card[data-diff="extreme"] .diff-tag {
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.15);
-      border-color: rgba(56, 189, 248, 0.42);
-    }
-    .tower-card[data-diff="extreme"] .tower-title {
-      color: var(--extreme);
-    }
-
-    .tower-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .diff-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 0.22rem 0.6rem;
-      border-radius: 5px;
-      border: 1px solid transparent;
-    }
-
-    .price-text {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--white);
-    }
-
-    .tower-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-      margin-top: 0.75rem;
-    }
-
-    .tower-sub {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-top: 0.2rem;
-    }
-
-    .card-btn {
-      width: 100%;
-      padding: 0.58rem 1rem;
-      font-size: 0.88rem;
-    }
-
-    /* Info & Vouches Views */
-    .info-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .info-card {
-      background-color: var(--surface);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem;
-    }
-
-    .info-card h3 {
-      font-size: 1.12rem;
-      margin-bottom: 0.65rem;
-      color: var(--white);
-    }
-
-    .info-card p,
-    .info-card li {
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    .info-card ul {
-      padding-left: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      margin-top: 0.5rem;
-    }
-
-    .vouch-counter-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      padding: 1.35rem 1.5rem;
-      background-color: var(--surface);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 1.35rem;
-    }
-
-    .vouch-counter-info {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-
-    .vouch-counter-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
-
-    .vouch-counter-value {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--white);
-      line-height: 1.2;
-    }
-
-    .vouch-counter-sub {
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    /* Vouch Slots Grid */
-    .vouch-slots {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .vouch-slot {
-      background-color: var(--surface);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.95rem;
-    }
-
-    .vouch-slot-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--white);
-    }
-
-    .vouch-slot-meta {
-      font-size: 0.8rem;
-      font-weight: 500;
-      text-transform: none;
-      letter-spacing: 0;
-      color: var(--muted);
-    }
-
-    .vouch-box {
-      position: relative;
-      background: rgba(8, 8, 12, 0.68);
-      border: 1px dashed rgba(255, 255, 255, 0.24);
-      border-radius: 9px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 110px;
-    }
-
-    .vouch-box-top {
-      width: 100%;
-      min-height: 108px;
-      max-height: 170px;
-    }
-
-    .vouch-bottom-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.95rem;
-    }
-
-    .vouch-box-bottom {
-      min-height: 220px;
-      max-height: 300px;
-    }
-
-    .vouch-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .vouch-box-label {
-      position: absolute;
-      top: 0.45rem;
-      left: 0.55rem;
-      z-index: 2;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--white);
-      background: rgba(7, 7, 9, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 0.15rem 0.48rem;
-      border-radius: 4px;
-      pointer-events: none;
-    }
-
-    .vouch-placeholder {
-      padding: 1rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-
-    .discord-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      background-color: rgba(20, 20, 31, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      padding: 0.55rem 0.95rem;
-      border-radius: 7px;
-      margin-top: 0.75rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.98rem;
-      color: var(--white);
-    }
-
-    .clip-note {
-      margin-top: 0.65rem;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .copy-btn {
-      background: var(--white);
-      color: #070709;
-      border: none;
-      padding: 0.3rem 0.65rem;
-      border-radius: 5px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-
-    .copy-btn:hover {
-      background: #e5e7eb;
-    }
-
-    footer {
-      background-color: rgba(7, 7, 9, 0.55);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border);
-      padding: 1.5rem;
-      color: #9ca3af;
-      font-size: 0.85rem;
-    }
-
-    .footer-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .footer-copyright {
-      margin-left: auto;
-      color: #6b7280;
-      font-size: 0.82rem;
-    }
-
-    @media (max-width: 860px) {
-      .home-grid,
-      .tower-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 600px) {
-      h1 {
-        font-size: 1.85rem;
-      }
-      .hero {
-        padding: 1.75rem;
-      }
-      .nav-container {
-        padding: 0.85rem 1rem;
-      }
-      .home-grid,
-      .tower-grid,
-      .vouch-bottom-row {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .footer-inner {
-        flex-direction: column;
-        text-align: center;
-      }
-      .footer-copyright {
-        margin-left: 0;
-      }
-    }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="google-site-verification" content="osTRjFGigvSBTy_o8vpmEwGlZQ8szThs7nre7clW_D4"/>
+<title>ETOH Boosting | Tower Completions</title>
+<meta name="description" content="Struggling on annoying towers such as ToTS, ToIF, ToCA or even ToHH? Then hit me up, ill complete them for you in no time."/>
+<meta name="keywords" content="etohboosting,etoh boosting,etoh boost,EToH tower completions,tower completions,EToH help,tower help,EToH tower help,boosting help,Eternal Towers of Hell boosting,Eternal Towers of Hell tower completions,EToH services,tower boost service"/>
+<meta name="robots" content="index,follow"/>
+<link rel="canonical" href="https://etohboosting.github.io/site/"/>
+<link rel="icon" type="image/png" href="https://etohboosting.github.io/site/etohlogo.png"/>
+<link rel="shortcut icon" type="image/png" href="https://etohboosting.github.io/site/etohlogo.png"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="ETOH Boosting"/>
+<meta property="og:title" content="ETOH Boosting | Tower Completions"/>
+<meta property="og:description" content="Struggling on annoying towers such as ToTS, ToIF, ToCA or even ToHH? Then hit me up, ill complete them for you in no time."/>
+<meta property="og:url" content="https://etohboosting.github.io/site/"/>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"ETOH Boosting","alternateName":["etohboosting","ETOH Boosting"],"url":"https://etohboosting.github.io/site/"},{"@context":"https://schema.org","@type":"Service","name":"ETOH Boosting","alternateName":["etohboosting","etoh boost","etoh boosting"],"description":"Struggling on annoying towers such as ToTS, ToIF, ToCA or even ToHH? Then hit me up, ill complete them for you in no time.","url":"https://etohboosting.github.io/site/"}]</script>
+<style>
+:root{--bg:#070709;--surface:rgba(13,13,18,.58);--surface-solid:#0d0d12;--surface-hover:rgba(20,20,29,.68);--border:#262636;--text:#f9fafb;--muted:#b3b8c4;--white:#fff;--white-soft:rgba(255,255,255,.88);--easy-challenging:#4ade80;--intense:#181a1f;--intense-outline:#0c0d10;--remorseless:#ff1e7a;--insane:#1e5eff;--extreme:#38bdf8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;min-height:100vh;display:flex;flex-direction:column;position:relative;overflow-x:hidden}
+.bg-layer{position:fixed;inset:0;width:100%;height:100%;z-index:-2;background:url("./etohbg.png") center/cover no-repeat;pointer-events:none}
+.bg-overlay{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#050507 0%,#050507 8%,rgba(7,7,9,.35) 8%,rgba(7,7,9,.35) 93%,#050507 93%,#050507 100%);pointer-events:none}
+header{background:rgba(7,7,9,.62);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
+.nav-container{max-width:980px;margin:0 auto;padding:.95rem 1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.12rem;letter-spacing:.04em;color:var(--white);text-decoration:none;display:inline-flex;align-items:center;gap:.45rem}
+.etoh-rainbow{display:inline-flex;letter-spacing:.05em;font-weight:900}
+.etoh-e{color:var(--easy-challenging)}.etoh-t{color:#9ca3af}.etoh-o{color:var(--remorseless)}.etoh-h{color:var(--extreme)}
+nav{display:flex;gap:.45rem;flex-wrap:wrap}
+.nav-link{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500;padding:.45rem .9rem;border-radius:6px;transition:all .2s ease}
+.nav-link:hover{color:var(--white);background:var(--surface)}
+.nav-link.active{color:#070709;background:var(--white);font-weight:600}
+main{max-width:980px;width:100%;margin:0 auto;padding:2.5rem 1.5rem 4rem;flex:1}
+.view{display:none;animation:fadeSlideUp .28s ease forwards}
+.view.active{display:block}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.hero{padding:2.5rem;background:rgba(10,10,15,.56);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:14px;margin-bottom:2rem}
+.badge{display:inline-block;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--white);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.24);padding:.3rem .75rem;border-radius:999px;margin-bottom:1.1rem}
+h1{font-size:2.35rem;font-weight:800;line-height:1.2;margin-bottom:1rem;letter-spacing:-.02em;color:var(--white)}
+.hero p{color:var(--muted);font-size:1.05rem;max-width:620px;margin-bottom:1.8rem}
+.ai-note{margin-top:1.25rem;font-size:.82rem;color:#9ca3af}
+.btn-group{display:flex;gap:.85rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.7rem 1.35rem;border-radius:7px;font-size:.95rem;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .18s ease,background-color .2s ease,border-color .2s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px)}
+.btn:disabled{opacity:.65;cursor:default}
+.btn-primary{background:var(--white);color:#070709}
+.btn-primary:hover:not(:disabled){background:#e5e7eb}
+.btn-secondary{background:var(--surface);color:var(--white);border-color:rgba(255,255,255,.24)}
+.btn-secondary:hover:not(:disabled){background:var(--surface-hover);border-color:rgba(255,255,255,.5)}
+.home-grid,.tower-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;align-items:stretch}
+.feature-card{background:var(--surface);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:10px;padding:1.4rem;display:flex;flex-direction:column;height:100%;transition:border-color .2s ease,transform .2s ease,background-color .2s ease}
+.feature-card:hover{background:var(--surface-hover);border-color:rgba(255,255,255,.35);transform:translateY(-2px)}
+.feature-card h3{font-size:1.05rem;margin-bottom:.45rem;color:var(--white)}
+.feature-card p{color:var(--muted);font-size:.92rem}
+.section-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1.4rem;padding:1.25rem 1.5rem;background:rgba(10,10,15,.56);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:12px}
+.section-header h2{font-size:1.75rem;font-weight:700;color:var(--white)}
+.section-header p{color:var(--muted);font-size:.95rem}
+.section-header .read-carefully{display:inline-block;margin-top:.55rem;padding:.45rem .9rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.55);border-radius:8px;color:var(--white);font-size:1.02rem;font-weight:700}
+.pricing-notes{background:var(--surface);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:10px;padding:1rem 1.35rem;margin-bottom:1.6rem;display:flex;flex-direction:column;gap:.35rem;color:var(--white-soft);font-size:.94rem}
+.filter-box{display:flex;flex-direction:column;gap:.35rem}
+.filter-box label{font-size:.8rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+select{background:var(--surface-solid);color:var(--white);border:1px solid var(--border);padding:.62rem 1rem;border-radius:7px;font-size:.95rem;outline:none;cursor:pointer;min-width:240px}
+select:focus,select:hover{border-color:var(--white)}
+select option:disabled{color:#52525b;background:#09090d}
+.tower-card{background:linear-gradient(180deg,rgba(16,16,24,.62) 0%,rgba(11,11,16,.66) 100%);backdrop-filter:blur(8px);border:1.5px solid var(--border);border-radius:12px;padding:1.35rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.15rem;height:100%;transition:transform .2s ease}
+.tower-card:hover{transform:translateY(-2px)}
+.tower-card[data-diff="easy-challenging"]{border-color:rgba(74,222,128,.65)}
+.tower-card[data-diff="easy-challenging"] .diff-tag{color:#86efac;background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.35)}
+.tower-card[data-diff="easy-challenging"] .tower-title{color:var(--easy-challenging)}
+.tower-card[data-diff="intense"]{border-color:var(--intense-outline)}
+.tower-card[data-diff="intense"]:hover{border-color:#374151}
+.tower-card[data-diff="intense"] .diff-tag{color:#d1d5db;background:var(--intense);border-color:var(--intense-outline)}
+.tower-card[data-diff="intense"] .tower-title{color:#9ca3af}
+.tower-card[data-diff="remorseless"]{border-color:rgba(255,30,122,.65)}
+.tower-card[data-diff="remorseless"] .diff-tag{color:#ff6aa8;background:rgba(255,30,122,.12);border-color:rgba(255,30,122,.35)}
+.tower-card[data-diff="remorseless"] .tower-title{color:var(--remorseless)}
+.tower-card[data-diff="insane"]{border-color:rgba(30,94,255,.65)}
+.tower-card[data-diff="insane"] .diff-tag{color:#7aa7ff;background:rgba(30,94,255,.14);border-color:rgba(30,94,255,.38)}
+.tower-card[data-diff="insane"] .tower-title{color:#6094ff}
+.tower-card[data-diff="extreme"]{border-color:rgba(56,189,248,.65)}
+.tower-card[data-diff="extreme"] .diff-tag{color:#7dd3fc;background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.35)}
+.tower-card[data-diff="extreme"] .tower-title{color:var(--extreme)}
+.tower-top{display:flex;justify-content:space-between;align-items:center;gap:.75rem}
+.diff-tag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:.22rem .6rem;border-radius:5px;border:1px solid transparent}
+.price-text{font-size:1rem;font-weight:600;color:var(--white)}
+.tower-title{font-size:1.08rem;font-weight:700;margin-top:.75rem}
+.tower-sub{font-size:.84rem;color:var(--muted);margin-top:.2rem}
+.card-btn{width:100%;padding:.58rem 1rem;font-size:.88rem}
+.info-stack,.vouch-list{display:flex;flex-direction:column;gap:1.25rem}
+.info-card,.vouch-card{background:var(--surface);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+.info-card{padding:1.5rem}
+.info-card h3{font-size:1.12rem;margin-bottom:.65rem;color:var(--white)}
+.info-card p,.info-card li{color:var(--muted);font-size:.96rem}
+.info-card ul{padding-left:1.25rem;display:flex;flex-direction:column;gap:.5rem;margin-top:.5rem}
+.vouch-counter-card{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding:1.35rem 1.5rem;background:var(--surface);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:12px;margin-bottom:1.35rem}
+.vouch-counter-info{display:flex;flex-direction:column;gap:.15rem}
+.vouch-counter-label{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.vouch-counter-value{font-size:1.65rem;font-weight:800;color:var(--white);line-height:1.2}
+.vouch-card{display:flex;flex-direction:column;gap:.95rem}
+.vouch-card-title{font-size:.85rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--white)}
+.vouch-box{position:relative;background:rgba(8,8,12,.68);border:1px dashed rgba(255,255,255,.2);border-radius:9px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.vouch-box-top{width:100%;min-height:108px;max-height:170px}
+.vouch-bottom-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.95rem}
+.vouch-box-bottom{min-height:220px;max-height:300px}
+.vouch-box img{width:100%;height:100%;object-fit:cover;display:block}
+.vouch-placeholder{padding:1rem;text-align:center;color:var(--muted);font-size:.86rem}
+.discord-pill{display:inline-flex;align-items:center;gap:.6rem;background:rgba(20,20,31,.62);border:1px solid rgba(255,255,255,.35);padding:.55rem .95rem;border-radius:7px;margin-top:.75rem;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.98rem;color:var(--white)}
+.clip-note{margin-top:.65rem;color:var(--muted);font-size:.94rem}
+.copy-btn{background:var(--white);color:#070709;border:none;padding:.3rem .65rem;border-radius:5px;font-size:.78rem;font-weight:700;cursor:pointer}
+.copy-btn:hover{background:#e5e7eb}
+footer{background:rgba(7,7,9,.6);backdrop-filter:blur(8px);border-top:1px solid var(--border);padding:1.5rem;color:#9ca3af;font-size:.85rem}
+.footer-inner{max-width:980px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}
+.footer-copyright{margin-left:auto;color:#6b7280;font-size:.82rem}
+@media (max-width:860px){.home-grid,.tower-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){h1{font-size:1.85rem}.hero{padding:1.75rem}.nav-container{padding:.85rem 1rem}.home-grid,.tower-grid,.vouch-bottom-row{grid-template-columns:minmax(0,1fr)}.footer-inner{flex-direction:column;text-align:center}.footer-copyright{margin-left:0}}
+</style>
 </head>
 <body>
-  <div class="bg-layer" aria-hidden="true"></div>
-  <div class="bg-overlay" aria-hidden="true"></div>
-
-  <header>
-    <div class="nav-container">
-      <a href="#/" class="brand">
-        <span class="etoh-rainbow" aria-label="ETOH">
-          <span class="etoh-e">E</span><span class="etoh-t">T</span><span class="etoh-o">O</span><span class="etoh-h">H</span>
-        </span>
-        <span class="brand-sub">BOOSTING</span>
-      </a>
-      <nav>
-        <a href="#/" class="nav-link" data-route="/">Home</a>
-        <a href="#/pricing" class="nav-link" data-route="/pricing">Pricing</a>
-        <a href="#/vouches" class="nav-link" data-route="/vouches">Vouches</a>
-        <a href="#/info" class="nav-link" data-route="/info">Info</a>
-      </nav>
+<div class="bg-layer" aria-hidden="true"></div>
+<div class="bg-overlay" aria-hidden="true"></div>
+<header>
+  <div class="nav-container">
+    <a href="#/" class="brand"><span class="etoh-rainbow" aria-label="ETOH"><span class="etoh-e">E</span><span class="etoh-t">T</span><span class="etoh-o">O</span><span class="etoh-h">H</span></span><span>BOOSTING</span></a>
+    <nav>
+      <a href="#/" class="nav-link" data-route="/">Home</a>
+      <a href="#/pricing" class="nav-link" data-route="/pricing">Pricing</a>
+      <a href="#/vouches" class="nav-link" data-route="/vouches">Vouches</a>
+      <a href="#/info" class="nav-link" data-route="/info">Info</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="view-home" class="view">
+    <div class="hero">
+      <div class="badge">Eternal Towers of Hell</div>
+      <h1>Fast, Legit ETOH Tower Completions</h1>
+      <p>Struggling with annoying towers such as ToTS, ToIF, ToCA or even ToHH? Then hit me up, ill complete them for you in no time.</p>
+      <div class="btn-group">
+        <a href="#/pricing" class="btn btn-primary">View Tower Prices</a>
+        <a href="#/info" class="btn btn-secondary">How It Works &amp; Info</a>
+      </div>
+      <div class="ai-note">Page made by AI since I am not good at making websites, though I wrote all the text.</div>
     </div>
-  </header>
-
-  <main>
-    <!-- HOME VIEW -->
-    <section id="view-home" class="view">
-      <div class="hero">
-        <div class="badge">Eternal Towers of Hell</div>
-        <h1>Fast, Legit ETOH Tower Completions</h1>
-        <p>
-          Struggling with annoying towers such as ToTS, ToIF, ToCA or even ToHH? Then hit me up, ill complete them for you in no time.
-        </p>
-        <div class="btn-group">
-          <a href="#/pricing" class="btn btn-primary">View Tower Prices</a>
-          <a href="#/info" class="btn btn-secondary">How It Works &amp; Info</a>
-        </div>
-        <div class="ai-note">Page made by AI since I am not good at making websites, though I wrote all the text.</div>
-      </div>
-
-      <div class="home-grid">
-        <div class="feature-card">
-          <h3>Tower Lineup</h3>
-          <p>Completions across Easy-Challenging, Intense, Remorseless, Insane, and Extreme towers with clear pricing.</p>
-        </div>
-        <div class="feature-card">
-          <h3>Passkey Friendly</h3>
-          <p>Keep a passkey on your account to protect it from changes or fraud while your tower is completed.</p>
-        </div>
-        <div class="feature-card">
-          <h3>Flexible Payment</h3>
-          <p>Pay half at the start and half at the end, or pay the full price at the end if that makes you comfortable.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRICING VIEW -->
-    <section id="view-pricing" class="view">
-      <div class="section-header">
-        <div>
-          <h2>Tower Pricing</h2>
-          <p>Filter by difficulty or browse all available ETOH towers.</p>
-        </div>
-        <div class="filter-box">
-          <label for="difficulty-select">Difficulty Filter</label>
-          <select id="difficulty-select">
-            <option value="all">All Available Difficulties</option>
-            <option value="easy-challenging">Easy-Challenging</option>
-            <option value="intense">Intense</option>
-            <option value="remorseless">Remorseless</option>
-            <option value="insane">Insane</option>
-            <option value="extreme">Extreme</option>
-            <option value="terrifying" disabled>Terrifying (Unavailable)</option>
-            <option value="catastrophic" disabled>Catastrophic (Unavailable)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="pricing-notes">
-        <p>All payments can be covered with R$100 Robux per 1&euro; (tax covered by me).</p>
-        <p>Expect more towers in the future.</p>
-      </div>
-
-      <div class="tower-grid" id="tower-grid">
-        <!-- Easy-Challenging -->
-        <div class="tower-card" data-diff="easy-challenging">
-          <div>
-            <div class="tower-top">
-              <span class="diff-tag">Easy-Challenging</span>
-              <span class="price-text">&euro;1</span>
-            </div>
-            <div class="tower-title">Any Easy-Challenging Tower</div>
-            <div class="tower-sub">Choice of Easy, Medium, Hard, Difficult, or Challenging</div>
-          </div>
-          <a href="#/info" class="btn btn-primary card-btn">Order via Discord</a>
-        </div>
-
-        <!-- Intense -->
-        <div class="tower-card" data-diff="intense">
-          <div>
-            <div class="tower-top">
-              <span class="diff-tag">Intense</span>
-              <span class="price-text">&euro;1.50</span>
-            </div>
-            <div class="tower-title">Tower of Impossible Expectations</div>
-            <div class="tower-sub">ToIE</div>
-          </div>
-          <a href="#/info" class="btn btn-primary card-btn">Order via Discord</a>
-        </div>
-
-        <!-- Remorseless -->
-        <div class="tower-card" data-diff="remorseless">
-          <div>
-            <div class="tower-top">
-              <span class="diff-tag">Remorseless</span>
-              <span class="price-text">&euro;2</span>
-            </div>
-            <div class="tower-title">Tower of True Skill</div>
-            <div class="tower-sub">ToTS</div>
-          </div>
-          <a href="#/info" class="btn btn-primary card-btn">Order via Discord</a>
-        </div>
-
-        <!-- Insane -->
-        <div class="tower-card" data-diff="insane">
-          <div>
-            <div class="tower-top">
-              <span class="diff-tag">Insane</span>
-              <span class="price-text">&euro;5</span>
-            </div>
-            <div class="tower-title">Tower of Double Trouble</div>
-            <div class="tower-sub">ToDT</div>
-          </div>
-          <a href="#/info" class="btn btn-primary card-btn">Order via Discord</a>
-        </div>
-
-        <div class="tower-card" data-diff="insane">
-          <div>
-            <div class="tower-top">
-              <span class="diff-tag">Insane</span>
-              <span class="price-text">&euro;5</span>
-            </div>
-            <div class="tower-title">Tower of Difficulty Chart</div>
-            <div class="tower-sub">ToDC</div>
-          </div>
-          <a href="#/info" class="btn btn-primary card-btn">Order via Discord</a>
-        </div>
-
-        <div class="tower-card" data-diff="insane">
-          <div>
-            <div class="tower-top">
-              <span class="diff-tag">Insane</span>
-              <span class="price-text">&euro;5</span>
-            </div>
-            <div class="tower-title">Tower of Unsettling Heights</div>
-            <div class="tower-sub">ToUH</div>
-          </div>
-          <a href="#/info" class="btn btn-primary card-btn">Order via Discord</a>
-        </div>
-
-        <div class="tower-card" data-diff="insane">
-          <div>
-            <div class="tower-top">
-              <span class="diff-tag">Insane</span>
-              <span class="price-text">&euro;5</span>
-            </div>
-            <div class="tower-title">Tower of Curved Ascent</div>
-            <div class="tower-sub">ToCA</div>
-          </div>
-          <a href="#/info" class="btn btn-primary card-btn">Order via Discord</a>
-        </div>
-
-        <div class="tower-card" data-diff="insane">
-          <div>
-            <div class="tower-top">
-              <span class="diff-tag">Insane</span>
-              <span class="price-text">&euro;5</span>
-            </div>
-            <div class="tower-title">Tower of Inevitable Failure</div>
-            <div class="tower-sub">ToIF</div>
-          </div>
-          <a href="#/info" class="btn btn-primary card-btn">Order via Discord</a>
-        </div>
-
-        <div class="tower-card" data-diff="insane">
-          <div>
-            <div class="tower-top">
-              <span class="diff-tag">Insane</span>
-              <span class="price-text">&euro;5</span>
-            </div>
-            <div class="tower-title">Tower of Mind Breaking</div>
-            <div class="tower-sub">ToMB</div>
-          </div>
-          <a href="#/info" class="btn btn-primary card-btn">Order via Discord</a>
-        </div>
-
-        <!-- Extreme -->
-        <div class="tower-card" data-diff="extreme">
-          <div>
-            <div class="tower-top">
-              <span class="diff-tag">Extreme</span>
-              <span class="price-text">&euro;10</span>
-            </div>
-            <div class="tower-title">Tower of Hopeless Hell</div>
-            <div class="tower-sub">ToHH</div>
-          </div>
-          <a href="#/info" class="btn btn-primary card-btn">Order via Discord</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- VOUCHES VIEW -->
-    <section id="view-vouches" class="view">
-      <div class="section-header">
-        <div>
-          <h2>Vouches</h2>
-          <p>Completed orders, redacted proof, and buyer feedback.</p>
-        </div>
-      </div>
-
-      <div class="vouch-counter-card">
-        <div class="vouch-counter-info">
-          <span class="vouch-counter-label">Community Vouch Counter</span>
-          <span class="vouch-counter-value" id="vouch-count">0</span>
-          <span class="vouch-counter-sub">Completed an order? Leave a vouch below.</span>
-        </div>
-        <button class="btn btn-primary" id="vouch-btn" type="button">+ Vouch</button>
-      </div>
-
-      <div class="vouch-slots" id="vouch-slots">
-        <!-- Slot 1 -->
-        <div class="vouch-slot" data-slot="1">
-          <div class="vouch-slot-header">
-            <span>Vouch Slot #1</span>
-            <span class="vouch-slot-meta">Win Message &bull; Medal Clip &bull; Discord Proof</span>
-          </div>
-
-          <div class="vouch-box vouch-box-top" data-vouch-img="W1">
-            <span class="vouch-box-label">Win Message (W1)</span>
-            <span class="vouch-placeholder">Add W1 image inside vouches/ folder to display</span>
-          </div>
-
-          <div class="vouch-bottom-row">
-            <div class="vouch-box vouch-box-bottom" data-vouch-img="M1">
-              <span class="vouch-box-label">Medal Clip (M1)</span>
-              <span class="vouch-placeholder">Add M1 image inside vouches/ folder to display</span>
-            </div>
-
-            <div class="vouch-box vouch-box-bottom" data-vouch-img="D1">
-              <span class="vouch-box-label">Discord Message (D1)</span>
-              <span class="vouch-placeholder">Add D1 image inside vouches/ folder to display</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Slot 2 -->
-        <div class="vouch-slot" data-slot="2">
-          <div class="vouch-slot-header">
-            <span>Vouch Slot #2</span>
-            <span class="vouch-slot-meta">Win Message &bull; Medal Clip &bull; Discord Proof</span>
-          </div>
-
-          <div class="vouch-box vouch-box-top" data-vouch-img="W2">
-            <span class="vouch-box-label">Win Message (W2)</span>
-            <span class="vouch-placeholder">Add W2 image inside vouches/ folder to display</span>
-          </div>
-
-          <div class="vouch-bottom-row">
-            <div class="vouch-box vouch-box-bottom" data-vouch-img="M2">
-              <span class="vouch-box-label">Medal Clip (M2)</span>
-              <span class="vouch-placeholder">Add M2 image inside vouches/ folder to display</span>
-            </div>
-
-            <div class="vouch-box vouch-box-bottom" data-vouch-img="D2">
-              <span class="vouch-box-label">Discord Message (D2)</span>
-              <span class="vouch-placeholder">Add D2 image inside vouches/ folder to display</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- INFO VIEW -->
-    <section id="view-info" class="view">
-      <div class="section-header">
-        <div>
-          <h2>How Purchasing &amp; Completions Work</h2>
-          <p class="read-carefully">Read everything below carefully before messaging.</p>
-        </div>
-      </div>
-
-      <div class="info-stack">
-        <div class="info-card">
-          <h3>1. How to Order</h3>
-          <p>
-            To purchase a completion, send a direct message on Discord with the tower you want and your details ready:
-          </p>
-          <div class="discord-pill">
-            <span id="discord-user">rad_slime123</span>
-            <button class="copy-btn" id="copy-discord" type="button">Copy</button>
-          </div>
-          <p class="clip-note">
-            The entire completion will be clipped with Medal and sent to the buyer.
-          </p>
-        </div>
-
-        <div class="info-card">
-          <h3>2. Payment Process &amp; Accepted Methods</h3>
-          <ul>
-            <li><strong>Split or Post-Completion Payment:</strong> You can pay half the price at the start and the remaining half at the end, or pay the full price at the end of the completion if that makes you comfortable.</li>
-            <li><strong>Accepted Payment Methods:</strong> Vouchers and Robux (all payments can be covered with R$100 Robux per 1&euro;, with tax covered by me). Ask me if you prefer a different payment method.</li>
-          </ul>
-        </div>
-
-        <div class="info-card">
-          <h3>3. Account Safety &amp; Completion Time</h3>
-          <ul>
-            <li><strong>Passkey Protection:</strong> You can always use a passkey to protect your account from changes or fraud, so I am harmless.</li>
-            <li><strong>Scheduling &amp; Speed:</strong> The completion will be arranged in DMs and usually takes less than an hour, sometimes more (I am just a single person working).</li>
-          </ul>
-        </div>
-
-        <div class="info-card">
-          <h3>4. Extra Privacy &amp; Why There Is No Discord Server</h3>
-          <ul>
-            <li><strong>1-on-1 DMs Only:</strong> I don't use a public Discord server because shared boosting servers are easy for ETOH staff to track down. Keeping everything in private DMs leaves no public trail tied to your account.</li>
-            <li><strong>Keep It Private:</strong> As long as you don't brag or tell people your tower was boosted, your account stays completely under the radar.</li>
-          </ul>
-        </div>
-
-        <div class="info-card">
-          <h3>5. Serious Buyers Only</h3>
-          <p>
-            Please only message if you are genuinely looking to buy and have your tower and details ready. I handle everything solo and want to keep DMs smooth for serious orders.
-          </p>
-        </div>
-
-        <div class="info-card">
-          <h3>6. Why Your Account Is Completely Safe</h3>
-          <ul>
-            <li><strong>Passkeys Lock Everything Down:</strong> With a passkey enabled on your Roblox account, I literally cannot change your password, email, or security settings—even if I wanted to.</li>
-            <li><strong>No Reason to Scam:</strong> This is a brand-new operation that relies completely on building trust and real vouches. Scamming even one person would ruin my reputation before it even starts, so there is zero reason for me to risk it.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-      <span>ETOH Boosting - DM <strong>rad_slime123</strong> on Discord to order.</span>
-      <span class="footer-copyright">&copy; 2026 ETOH Boosting</span>
+    <div class="home-grid">
+      <div class="feature-card"><h3>Tower Lineup</h3><p>Completions across Easy-Challenging, Intense, Remorseless, Insane, and Extreme towers with clear pricing.</p></div>
+      <div class="feature-card"><h3>Passkey Friendly</h3><p>Keep a passkey on your account to protect it from changes or fraud while your tower is completed.</p></div>
+      <div class="feature-card"><h3>Flexible Payment</h3><p>Pay half at the start and half at the end, or pay the full price at the end if that makes you comfortable.</p></div>
     </div>
-  </footer>
+  </section>
+  <section id="view-pricing" class="view">
+    <div class="section-header">
+      <div><h2>Tower Pricing</h2><p>Filter by difficulty or browse all available ETOH towers.</p></div>
+      <div class="filter-box">
+        <label for="difficulty-select">Difficulty Filter</label>
+        <select id="difficulty-select">
+          <option value="all">All Available Difficulties</option>
+          <option value="easy-challenging">Easy-Challenging</option>
+          <option value="intense">Intense</option>
+          <option value="remorseless">Remorseless</option>
+          <option value="insane">Insane</option>
+          <option value="extreme">Extreme</option>
+          <option value="terrifying" disabled>Terrifying (Unavailable)</option>
+          <option value="catastrophic" disabled>Catastrophic (Unavailable)</option>
+        </select>
+      </div>
+    </div>
+    <div class="pricing-notes">
+      <p>All payments can be covered with R$100 Robux per 1&euro; (tax covered by me).</p>
+      <p>Expect more towers in the future.</p>
+    </div>
+    <div class="tower-grid" id="tower-grid">
+      <div class="tower-card" data-diff="easy-challenging"><div><div class="tower-top"><span class="diff-tag">Easy-Challenging</span><span class="price-text">&euro;1</span></div><div class="tower-title">Any Easy-Challenging Tower</div><div class="tower-sub">Choice of Easy, Medium, Hard, Difficult, or Challenging</div></div><a href="#/info" class="btn btn-primary card-btn">Order via Discord</a></div>
+      <div class="tower-card" data-diff="intense"><div><div class="tower-top"><span class="diff-tag">Intense</span><span class="price-text">&euro;1.50</span></div><div class="tower-title">Tower of Impossible Expectations</div><div class="tower-sub">ToIE</div></div><a href="#/info" class="btn btn-primary card-btn">Order via Discord</a></div>
+      <div class="tower-card" data-diff="remorseless"><div><div class="tower-top"><span class="diff-tag">Remorseless</span><span class="price-text">&euro;2</span></div><div class="tower-title">Tower of True Skill</div><div class="tower-sub">ToTS</div></div><a href="#/info" class="btn btn-primary card-btn">Order via Discord</a></div>
+      <div class="tower-card" data-diff="insane"><div><div class="tower-top"><span class="diff-tag">Insane</span><span class="price-text">&euro;5</span></div><div class="tower-title">Tower of Double Trouble</div><div class="tower-sub">ToDT</div></div><a href="#/info" class="btn btn-primary card-btn">Order via Discord</a></div>
+      <div class="tower-card" data-diff="insane"><div><div class="tower-top"><span class="diff-tag">Insane</span><span class="price-text">&euro;5</span></div><div class="tower-title">Tower of Difficulty Chart</div><div class="tower-sub">ToDC</div></div><a href="#/info" class="btn btn-primary card-btn">Order via Discord</a></div>
+      <div class="tower-card" data-diff="insane"><div><div class="tower-top"><span class="diff-tag">Insane</span><span class="price-text">&euro;5</span></div><div class="tower-title">Tower of Unsettling Heights</div><div class="tower-sub">ToUH</div></div><a href="#/info" class="btn btn-primary card-btn">Order via Discord</a></div>
+      <div class="tower-card" data-diff="insane"><div><div class="tower-top"><span class="diff-tag">Insane</span><span class="price-text">&euro;5</span></div><div class="tower-title">Tower of Curved Ascent</div><div class="tower-sub">ToCA</div></div><a href="#/info" class="btn btn-primary card-btn">Order via Discord</a></div>
+      <div class="tower-card" data-diff="insane"><div><div class="tower-top"><span class="diff-tag">Insane</span><span class="price-text">&euro;5</span></div><div class="tower-title">Tower of Inevitable Failure</div><div class="tower-sub">ToIF</div></div><a href="#/info" class="btn btn-primary card-btn">Order via Discord</a></div>
+      <div class="tower-card" data-diff="insane"><div><div class="tower-top"><span class="diff-tag">Insane</span><span class="price-text">&euro;5</span></div><div class="tower-title">Tower of Mind Breaking</div><div class="tower-sub">ToMB</div></div><a href="#/info" class="btn btn-primary card-btn">Order via Discord</a></div>
+      <div class="tower-card" data-diff="extreme"><div><div class="tower-top"><span class="diff-tag">Extreme</span><span class="price-text">&euro;10</span></div><div class="tower-title">Tower of Hopeless Hell</div><div class="tower-sub">ToHH</div></div><a href="#/info" class="btn btn-primary card-btn">Order via Discord</a></div>
+    </div>
+  </section>
+  <section id="view-vouches" class="view">
+    <div class="section-header"><div><h2>Vouches</h2><p>Completed orders, redacted proof, and buyer feedback.</p></div></div>
+    <div class="vouch-counter-card">
+      <div class="vouch-counter-info"><span class="vouch-counter-label">Community Vouch Counter</span><span class="vouch-counter-value" id="vouch-count">0</span></div>
+      <button class="btn btn-primary" id="vouch-btn" type="button">+ Vouch</button>
+    </div>
+    <div class="vouch-list" id="vouch-list"></div>
+  </section>
+  <section id="view-info" class="view">
+    <div class="section-header"><div><h2>How Purchasing &amp; Completions Work</h2><p class="read-carefully">Read everything below carefully before messaging.</p></div></div>
+    <div class="info-stack">
+      <div class="info-card"><h3>1. How to Order</h3><p>To purchase a completion, send a direct message on Discord with the tower you want and your details ready:</p><div class="discord-pill"><span id="discord-user">rad_slime123</span><button class="copy-btn" id="copy-discord" type="button">Copy</button></div><p class="clip-note">The entire completion will be clipped with Medal and sent to the buyer.</p></div>
+      <div class="info-card"><h3>2. Payment Process &amp; Accepted Methods</h3><ul><li><strong>Split or Post-Completion Payment:</strong> You can pay half the price at the start and the remaining half at the end, or pay the full price at the end of the completion if that makes you comfortable.</li><li><strong>Accepted Payment Methods:</strong> Vouchers and Robux (all payments can be covered with R$100 Robux per 1&euro;, with tax covered by me). Ask me if you prefer a different payment method.</li></ul></div>
+      <div class="info-card"><h3>3. Account Safety &amp; Completion Time</h3><ul><li><strong>Passkey Protection:</strong> You can always use a passkey to protect your account from changes or fraud, so I am harmless.</li><li><strong>Scheduling &amp; Speed:</strong> The completion will be arranged in DMs and usually takes less than an hour, sometimes more (I am just a single person working).</li></ul></div>
+      <div class="info-card"><h3>4. Extra Privacy &amp; Why There Is No Discord Server</h3><ul><li><strong>1-on-1 DMs Only:</strong> I don't use a public Discord server because shared boosting servers are easy for ETOH staff to track down. Keeping everything in private DMs leaves no public trail tied to your account.</li><li><strong>Keep It Private:</strong> As long as you don't brag or tell people your tower was boosted, your account stays completely under the radar.</li></ul></div>
+      <div class="info-card"><h3>5. Serious Buyers Only</h3><p>Please only message if you are genuinely looking to buy and have your tower and details ready. I handle everything solo and want to keep DMs smooth for serious orders.</p></div>
+      <div class="info-card"><h3>6. Why Your Account Is Completely Safe</h3><ul><li><strong>Passkeys Lock Everything Down:</strong> With a passkey enabled on your Roblox account, I literally cannot change your password, email, or security settings—even if I wanted to.</li><li><strong>No Reason to Scam:</strong> This is a brand-new operation that relies completely on building trust and real vouches. Scamming even one person would ruin my reputation before it even starts, so there is zero reason for me to risk it.</li></ul></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="footer-inner"><span>ETOH Boosting - DM <strong>rad_slime123</strong> on Discord to order.</span><span class="footer-copyright">&copy; 2026 ETOH Boosting</span></div>
+</footer>
+<script>
+const views={"/":document.getElementById("view-home"),"/pricing":document.getElementById("view-pricing"),"/vouches":document.getElementById("view-vouches"),"/info":document.getElementById("view-info")};
+const navLinks=document.querySelectorAll(".nav-link");
+function renderRoute(){const r=views[window.location.hash.replace(/^#/,"")||"/"]?(window.location.hash.replace(/^#/,"")|| "/"):"/";Object.entries(views).forEach(([p,e])=>e.classList.toggle("active",p===r));navLinks.forEach(l=>l.classList.toggle("active",l.dataset.route===r));window.scrollTo({top:0,behavior:"smooth"})}
+window.addEventListener("hashchange",renderRoute);window.addEventListener("DOMContentLoaded",renderRoute);
 
-  <script>
-    // Hash-based router for GitHub Pages
-    const views = {
-      "/": document.getElementById("view-home"),
-      "/pricing": document.getElementById("view-pricing"),
-      "/vouches": document.getElementById("view-vouches"),
-      "/info": document.getElementById("view-info")
-    };
+document.getElementById("difficulty-select").addEventListener("change",e=>{const s=e.target.value;document.querySelectorAll(".tower-card").forEach(c=>{c.style.display=(s==="all"||c.dataset.diff===s)?"flex":"none"})});
 
-    const navLinks = document.querySelectorAll(".nav-link");
+const copyBtn=document.getElementById("copy-discord");
+copyBtn.addEventListener("click",()=>{navigator.clipboard.writeText("rad_slime123").then(()=>{copyBtn.textContent="Copied!";setTimeout(()=>copyBtn.textContent="Copy",1800)})});
 
-    function renderRoute() {
-      const rawHash = window.location.hash.replace(/^#/, "") || "/";
-      const route = views[rawHash] ? rawHash : "/";
+const vouchList=document.getElementById("vouch-list");
+const VOUCH_TOTAL=5;
+for(let i=1;i<=VOUCH_TOTAL;i++){
+  const card=document.createElement("div");
+  card.className="vouch-card";
+  card.innerHTML=`<div class="vouch-card-title">Vouch #${i}</div><div class="vouch-box vouch-box-top" data-img="W${i}"><span class="vouch-placeholder">Add image to vouches/ folder to display</span></div><div class="vouch-bottom-row"><div class="vouch-box vouch-box-bottom" data-img="M${i}"><span class="vouch-placeholder">Add image to vouches/ folder to display</span></div><div class="vouch-box vouch-box-bottom" data-img="D${i}"><span class="vouch-placeholder">Add image to vouches/ folder to display</span></div></div>`;
+  vouchList.appendChild(card);
+}
 
-      Object.entries(views).forEach(([path, el]) => {
-        el.classList.toggle("active", path === route);
-      });
+function loadVouchImages(){
+  const exts=["png","jpg","jpeg","webp"];
+  document.querySelectorAll("[data-img]").forEach(box=>{
+    box.querySelectorAll("img").forEach(img=>img.remove());
+    const name=box.dataset.img;
+    const candidates=[];
+    [name.toUpperCase(),name.toLowerCase()].forEach(c=>exts.forEach(ext=>candidates.push(`./vouches/${c}.${ext}`)));
+    (function tryNext(idx){
+      if(idx>=candidates.length)return;
+      const img=new Image();
+      img.onload=()=>{
+        box.querySelectorAll("img").forEach(existing=>existing.remove());
+        const ph=box.querySelector(".vouch-placeholder");
+        if(ph)ph.remove();
+        img.alt="Vouch proof";
+        box.appendChild(img);
+      };
+      img.onerror=()=>tryNext(idx+1);
+      img.src=`${candidates[idx]}?v=${Date.now()}`;
+    })(0);
+  });
+}
 
-      navLinks.forEach((link) => {
-        link.classList.toggle("active", link.dataset.route === route);
-      });
+const vouchCountEl=document.getElementById("vouch-count");
+const vouchBtn=document.getElementById("vouch-btn");
+const API="https://api.counterapi.dev/v1/etohboosting-site/vouches";
+const COUNT_KEY="etohboosting_vouch_count_v1";
+const VOTED_KEY="etohboosting_vouched_v1";
+const getLocal=()=>{const n=Number(localStorage.getItem(COUNT_KEY));return Number.isFinite(n)&&n>=0?n:0};
+const setLocal=v=>{localStorage.setItem(COUNT_KEY,String(v));vouchCountEl.textContent=String(v)};
+if(localStorage.getItem(VOTED_KEY)==="true"){vouchBtn.textContent="Vouched ✓";vouchBtn.disabled=true}
 
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+async function loadVouchCount(){
+  const local=getLocal();
+  setLocal(local);
+  try{
+    const res=await fetch(API,{cache:"no-store"});
+    if(!res.ok)return;
+    const d=await res.json();
+    const remote=typeof d.count==="number"?d.count:Number(d.value);
+    if(Number.isFinite(remote))setLocal(Math.max(remote,local));
+  }catch(_){}
+}
 
-    window.addEventListener("hashchange", renderRoute);
-    window.addEventListener("DOMContentLoaded", renderRoute);
+vouchBtn.addEventListener("click",async()=>{
+  if(localStorage.getItem(VOTED_KEY)==="true")return;
+  const next=getLocal()+1;
+  setLocal(next);
+  localStorage.setItem(VOTED_KEY,"true");
+  vouchBtn.textContent="Vouched ✓";
+  vouchBtn.disabled=true;
+  try{
+    const res=await fetch(`${API}/up`,{cache:"no-store"});
+    if(res.ok){const d=await res.json();const remote=typeof d.count==="number"?d.count:Number(d.value);if(Number.isFinite(remote))setLocal(Math.max(remote,next))}
+  }catch(_){}
+});
 
-    // Difficulty filter logic
-    const difficultySelect = document.getElementById("difficulty-select");
-    const towerCards = document.querySelectorAll(".tower-card");
-
-    difficultySelect.addEventListener("change", (e) => {
-      const selected = e.target.value;
-      towerCards.forEach((card) => {
-        if (selected === "all" || card.dataset.diff === selected) {
-          card.style.display = "flex";
-        } else {
-          card.style.display = "none";
-        }
-      });
-    });
-
-    // Copy Discord username helper
-    const copyBtn = document.getElementById("copy-discord");
-    copyBtn.addEventListener("click", () => {
-      navigator.clipboard.writeText("rad_slime123").then(() => {
-        copyBtn.textContent = "Copied!";
-        setTimeout(() => {
-          copyBtn.textContent = "Copy";
-        }, 1800);
-      });
-    });
-
-    // Case-insensitive image resolver inside ./vouches/ folder (e.g., ./vouches/W1.png, ./vouches/w1.png)
-    function loadVouchImages() {
-      const boxes = document.querySelectorAll("[data-vouch-img]");
-      const extensions = ["png", "jpg", "jpeg", "webp"];
-      const folder = "./vouches";
-
-      boxes.forEach((box) => {
-        const baseName = box.dataset.vouchImg;
-        const placeholder = box.querySelector(".vouch-placeholder");
-        const candidates = [];
-
-        [baseName.toUpperCase(), baseName.toLowerCase()].forEach((casing) => {
-          extensions.forEach((ext) => {
-            candidates.push(`${folder}/${casing}.${ext}`);
-            candidates.push(`${folder}/${casing}.${ext.toUpperCase()}`);
-          });
-        });
-
-        function tryNext(index) {
-          if (index >= candidates.length) return;
-          const testImg = new Image();
-          testImg.onload = () => {
-            if (placeholder) placeholder.remove();
-            testImg.alt = `${baseName} proof screenshot`;
-            box.appendChild(testImg);
-          };
-          testImg.onerror = () => tryNext(index + 1);
-          testImg.src = candidates[index];
-        }
-
-        tryNext(0);
-      });
-    }
-
-    // Global Vouch Counter (CounterAPI)
-    const vouchCountEl = document.getElementById("vouch-count");
-    const vouchBtn = document.getElementById("vouch-btn");
-    const VOUCH_API_BASE = "https://api.counterapi.dev/v1/etohboosting-site/vouches";
-    const VOUCH_STORAGE_KEY = "etohboosting_vouched_v1";
-
-    if (localStorage.getItem(VOUCH_STORAGE_KEY) === "true") {
-      vouchBtn.textContent = "Vouched ✓";
-      vouchBtn.disabled = true;
-    }
-
-    async function loadVouchCount() {
-      try {
-        const res = await fetch(VOUCH_API_BASE);
-        if (!res.ok) return;
-        const data = await res.json();
-        if (typeof data.count === "number") {
-          vouchCountEl.textContent = data.count;
-        }
-      } catch (err) {
-        // Keep default 0 if offline or blocked
-      }
-    }
-
-    vouchBtn.addEventListener("click", async () => {
-      if (localStorage.getItem(VOUCH_STORAGE_KEY) === "true") return;
-      vouchBtn.disabled = true;
-      vouchBtn.textContent = "Saving...";
-
-      try {
-        const res = await fetch(`${VOUCH_API_BASE}/up`);
-        if (res.ok) {
-          const data = await res.json();
-          if (typeof data.count === "number") {
-            vouchCountEl.textContent = data.count;
-          }
-          localStorage.setItem(VOUCH_STORAGE_KEY, "true");
-          vouchBtn.textContent = "Vouched ✓";
-        } else {
-          vouchBtn.disabled = false;
-          vouchBtn.textContent = "+ Vouch";
-        }
-      } catch (err) {
-        vouchBtn.disabled = false;
-        vouchBtn.textContent = "+ Vouch";
-      }
-    });
-
-    window.addEventListener("DOMContentLoaded", () => {
-      loadVouchCount();
-      loadVouchImages();
-    });
-  </script>
+window.addEventListener("DOMContentLoaded",()=>{loadVouchCount();loadVouchImages()});
+</script>
 </body>
 </html>
