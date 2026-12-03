@@ -1091,18 +1091,18 @@
 
           <div class="vouch-box vouch-box-top" data-vouch-img="W1">
             <span class="vouch-box-label">Win Message (W1)</span>
-            <span class="vouch-placeholder">Add W1 image to repo root to display</span>
+            <span class="vouch-placeholder">Add W1 image inside vouches/ folder to display</span>
           </div>
 
           <div class="vouch-bottom-row">
             <div class="vouch-box vouch-box-bottom" data-vouch-img="M1">
               <span class="vouch-box-label">Medal Clip (M1)</span>
-              <span class="vouch-placeholder">Add M1 image to repo root to display</span>
+              <span class="vouch-placeholder">Add M1 image inside vouches/ folder to display</span>
             </div>
 
             <div class="vouch-box vouch-box-bottom" data-vouch-img="D1">
               <span class="vouch-box-label">Discord Message (D1)</span>
-              <span class="vouch-placeholder">Add D1 image to repo root to display</span>
+              <span class="vouch-placeholder">Add D1 image inside vouches/ folder to display</span>
             </div>
           </div>
         </div>
@@ -1116,18 +1116,18 @@
 
           <div class="vouch-box vouch-box-top" data-vouch-img="W2">
             <span class="vouch-box-label">Win Message (W2)</span>
-            <span class="vouch-placeholder">Add W2 image to repo root to display</span>
+            <span class="vouch-placeholder">Add W2 image inside vouches/ folder to display</span>
           </div>
 
           <div class="vouch-bottom-row">
             <div class="vouch-box vouch-box-bottom" data-vouch-img="M2">
               <span class="vouch-box-label">Medal Clip (M2)</span>
-              <span class="vouch-placeholder">Add M2 image to repo root to display</span>
+              <span class="vouch-placeholder">Add M2 image inside vouches/ folder to display</span>
             </div>
 
             <div class="vouch-box vouch-box-bottom" data-vouch-img="D2">
               <span class="vouch-box-label">Discord Message (D2)</span>
-              <span class="vouch-placeholder">Add D2 image to repo root to display</span>
+              <span class="vouch-placeholder">Add D2 image inside vouches/ folder to display</span>
             </div>
           </div>
         </div>
@@ -1262,10 +1262,11 @@
       });
     });
 
-    // Case-insensitive image resolver for vouch slots (e.g., W1, w1, M1, m1, D1, d1)
+    // Case-insensitive image resolver inside ./vouches/ folder (e.g., ./vouches/W1.png, ./vouches/w1.png)
     function loadVouchImages() {
       const boxes = document.querySelectorAll("[data-vouch-img]");
       const extensions = ["png", "jpg", "jpeg", "webp"];
+      const folder = "./vouches";
 
       boxes.forEach((box) => {
         const baseName = box.dataset.vouchImg;
@@ -1274,8 +1275,8 @@
 
         [baseName.toUpperCase(), baseName.toLowerCase()].forEach((casing) => {
           extensions.forEach((ext) => {
-            candidates.push(`./${casing}.${ext}`);
-            candidates.push(`./${casing}.${ext.toUpperCase()}`);
+            candidates.push(`${folder}/${casing}.${ext}`);
+            candidates.push(`${folder}/${casing}.${ext.toUpperCase()}`);
           });
         });
 
