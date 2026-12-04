@@ -43,12 +43,11 @@ h1{font-size:2.35rem;font-weight:800;line-height:1.2;margin-bottom:1rem;letter-s
 .ai-note{margin-top:1.25rem;font-size:.82rem;color:#9ca3af}
 .btn-group{display:flex;gap:.85rem;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:.7rem 1.35rem;border-radius:7px;font-size:.95rem;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .18s ease,background-color .2s ease,border-color .2s ease}
-.btn:hover:not(:disabled){transform:translateY(-2px)}
-.btn:disabled{opacity:.65;cursor:default}
+.btn:hover{transform:translateY(-2px)}
 .btn-primary{background:var(--white);color:#070709}
-.btn-primary:hover:not(:disabled){background:#e5e7eb}
+.btn-primary:hover{background:#e5e7eb}
 .btn-secondary{background:var(--surface);color:var(--white);border-color:rgba(255,255,255,.24)}
-.btn-secondary:hover:not(:disabled){background:var(--surface-hover);border-color:rgba(255,255,255,.5)}
+.btn-secondary:hover{background:var(--surface-hover);border-color:rgba(255,255,255,.5)}
 .home-grid,.tower-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;align-items:stretch}
 .feature-card{background:var(--surface);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:10px;padding:1.4rem;display:flex;flex-direction:column;height:100%;transition:border-color .2s ease,transform .2s ease,background-color .2s ease}
 .feature-card:hover{background:var(--surface-hover);border-color:rgba(255,255,255,.35);transform:translateY(-2px)}
@@ -94,11 +93,8 @@ select option:disabled{color:#52525b;background:#09090d}
 .info-card h3{font-size:1.12rem;margin-bottom:.65rem;color:var(--white)}
 .info-card p,.info-card li{color:var(--muted);font-size:.96rem}
 .info-card ul{padding-left:1.25rem;display:flex;flex-direction:column;gap:.5rem;margin-top:.5rem}
-.vouch-bar{display:inline-flex;align-items:center;gap:.75rem;padding:.55rem .8rem;background:var(--surface-solid);border:1px solid var(--border);border-radius:8px;margin-bottom:1.25rem;font-size:.92rem;color:var(--muted)}
-.vouch-bar strong{color:var(--white);font-weight:700}
-.vouch-simple-btn{background:var(--surface-hover);color:var(--white);border:1px solid var(--border);padding:.32rem .75rem;border-radius:6px;font-size:.85rem;font-weight:600;cursor:pointer}
-.vouch-simple-btn:hover:not(:disabled){border-color:var(--muted)}
-.vouch-simple-btn:disabled{opacity:.6;cursor:default}
+.vouch-bar{display:inline-flex;align-items:center;padding:.55rem .85rem;background:var(--surface-solid);border:1px solid var(--border);border-radius:8px;margin-bottom:1.25rem;font-size:.92rem;color:var(--muted)}
+.vouch-bar strong{color:var(--white);font-weight:700;margin-left:.25rem}
 .vouch-card{display:flex;flex-direction:column;gap:.95rem}
 .vouch-card-title{font-size:.85rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--white)}
 .vouch-box{position:relative;background:rgba(8,8,12,.68);border:1px dashed rgba(255,255,255,.2);border-radius:9px;overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -186,10 +182,7 @@ footer{background:rgba(7,7,9,.6);backdrop-filter:blur(8px);border-top:1px solid 
   </section>
   <section id="view-vouches" class="view">
     <div class="section-header"><div><h2>Vouches</h2><p>Completed orders.</p></div></div>
-    <div class="vouch-bar">
-      <span>Vouches: <strong id="vouch-count">0</strong></span>
-      <button class="vouch-simple-btn" id="vouch-btn" type="button">+ Vouch</button>
-    </div>
+    <div class="vouch-bar"><span>Vouches:<strong id="vouch-count">0 / 5</strong></span></div>
     <div class="vouch-list" id="vouch-list"></div>
   </section>
   <section id="view-info" class="view">
@@ -219,30 +212,41 @@ const copyBtn=document.getElementById("copy-discord");
 copyBtn.addEventListener("click",()=>{navigator.clipboard.writeText("rad_slime123").then(()=>{copyBtn.textContent="Copied!";setTimeout(()=>copyBtn.textContent="Copy",1800)})});
 
 const vouchList=document.getElementById("vouch-list");
+const vouchCountEl=document.getElementById("vouch-count");
 const VOUCH_TOTAL=5;
+let winFound=0;
+
+function updateVouchCounter(){
+  if(vouchCountEl)vouchCountEl.textContent=`${winFound} / ${VOUCH_TOTAL}`;
+}
+
 for(let i=1;i<=VOUCH_TOTAL;i++){
   const card=document.createElement("div");
   card.className="vouch-card";
-  card.innerHTML=`<div class="vouch-card-title">Vouch #${i}</div><div class="vouch-box vouch-box-top" data-img="W${i}"><span class="vouch-dots">...</span></div><div class="vouch-bottom-row"><div class="vouch-box vouch-box-bottom" data-img="M${i}"><span class="vouch-dots">...</span></div><div class="vouch-box vouch-box-bottom" data-img="D${i}"><span class="vouch-dots">...</span></div></div>`;
+  card.innerHTML=`<div class="vouch-card-title">Vouch #${i}</div><div class="vouch-box vouch-box-top" data-img="W${i}" data-win="1"><span class="vouch-dots">...</span></div><div class="vouch-bottom-row"><div class="vouch-box vouch-box-bottom" data-img="M${i}"><span class="vouch-dots">...</span></div><div class="vouch-box vouch-box-bottom" data-img="D${i}"><span class="vouch-dots">...</span></div></div>`;
   vouchList.appendChild(card);
 }
 
 function loadVouchImages(){
+  winFound=0;
+  updateVouchCounter();
   const exts=["png","jpg","jpeg","webp"];
   document.querySelectorAll("[data-img]").forEach(box=>{
     box.querySelectorAll("img").forEach(img=>img.remove());
     const name=box.dataset.img;
+    const isWin=box.dataset.win==="1";
     const candidates=[];
     [name.toUpperCase(),name.toLowerCase()].forEach(c=>exts.forEach(ext=>candidates.push(`./vouches/${c}.${ext}`)));
     (function tryNext(idx){
       if(idx>=candidates.length)return;
       const img=new Image();
       img.onload=()=>{
-        box.querySelectorAll("img").forEach(existing=>existing.remove());
+        if(box.querySelector("img"))return;
         const ph=box.querySelector(".vouch-dots");
         if(ph)ph.remove();
         img.alt="Vouch proof";
         box.appendChild(img);
+        if(isWin){winFound+=1;updateVouchCounter()}
       };
       img.onerror=()=>tryNext(idx+1);
       img.src=`${candidates[idx]}?v=${Date.now()}`;
@@ -250,41 +254,7 @@ function loadVouchImages(){
   });
 }
 
-const vouchCountEl=document.getElementById("vouch-count");
-const vouchBtn=document.getElementById("vouch-btn");
-const API="https://api.counterapi.dev/v1/etohboosting-site/vouches";
-const COUNT_KEY="etohboosting_vouch_count_v1";
-const VOTED_KEY="etohboosting_vouched_v1";
-const getLocal=()=>{const n=Number(localStorage.getItem(COUNT_KEY));return Number.isFinite(n)&&n>=0?n:0};
-const setLocal=v=>{localStorage.setItem(COUNT_KEY,String(v));vouchCountEl.textContent=String(v)};
-if(localStorage.getItem(VOTED_KEY)==="true"){vouchBtn.textContent="Vouched ✓";vouchBtn.disabled=true}
-
-async function loadVouchCount(){
-  const local=getLocal();
-  setLocal(local);
-  try{
-    const res=await fetch(API,{cache:"no-store"});
-    if(!res.ok)return;
-    const d=await res.json();
-    const remote=typeof d.count==="number"?d.count:Number(d.value);
-    if(Number.isFinite(remote))setLocal(Math.max(remote,local));
-  }catch(_){}
-}
-
-vouchBtn.addEventListener("click",async()=>{
-  if(localStorage.getItem(VOTED_KEY)==="true")return;
-  const next=getLocal()+1;
-  setLocal(next);
-  localStorage.setItem(VOTED_KEY,"true");
-  vouchBtn.textContent="Vouched ✓";
-  vouchBtn.disabled=true;
-  try{
-    const res=await fetch(`${API}/up`,{cache:"no-store"});
-    if(res.ok){const d=await res.json();const remote=typeof d.count==="number"?d.count:Number(d.value);if(Number.isFinite(remote))setLocal(Math.max(remote,next))}
-  }catch(_){}
-});
-
-window.addEventListener("DOMContentLoaded",()=>{loadVouchCount();loadVouchImages()});
+window.addEventListener("DOMContentLoaded",loadVouchImages);
 </script>
 </body>
 </html>
