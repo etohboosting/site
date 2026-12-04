@@ -182,7 +182,7 @@ footer{background:rgba(7,7,9,.6);backdrop-filter:blur(8px);border-top:1px solid 
   </section>
   <section id="view-vouches" class="view">
     <div class="section-header"><div><h2>Vouches</h2><p>Completed orders.</p></div></div>
-    <div class="vouch-bar"><span>Vouches:<strong id="vouch-count">0 / 5</strong></span></div>
+    <div class="vouch-bar"><span>Vouches:<strong id="vouch-count">0</strong></span></div>
     <div class="vouch-list" id="vouch-list"></div>
   </section>
   <section id="view-info" class="view">
@@ -217,7 +217,7 @@ const VOUCH_TOTAL=5;
 let winFound=0;
 
 function updateVouchCounter(){
-  if(vouchCountEl)vouchCountEl.textContent=`${winFound} / ${VOUCH_TOTAL}`;
+  if(vouchCountEl)vouchCountEl.textContent=String(winFound);
 }
 
 for(let i=1;i<=VOUCH_TOTAL;i++){
